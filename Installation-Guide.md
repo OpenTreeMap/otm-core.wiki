@@ -41,11 +41,11 @@ psql
 The following commands should be done in the psql prompt:
 
 ```SQL
-CREATE USER pick_an_otm_username SUPERUSER PASSWORD ‘pick_a_password’; #Use superuser for django tests to work, but don’t use this if you're not building a development environment. Otherwise, use “ENCRYPTED” in place of "SUPERUSER".
-\c template1; #connect to the template database to add the hstore extension
+CREATE USER pick_an_otm_username SUPERUSER PASSWORD ‘pick_a_password’; --Use superuser for django tests to work, but don’t use this if you're not building a development environment. Otherwise, use “ENCRYPTED” in place of "SUPERUSER".
+\c template1; --connect to the template database to add the hstore extension
 CREATE EXTENSION IF NOT EXISTS hstore; #must be created in template1
-CREATE DATABASE pick_an_otm_db_name OWNER pick_an_otm_username; #the actual database 
+CREATE DATABASE pick_an_otm_db_name OWNER pick_an_otm_username; --the actual database 
 \c otm
-CREATE EXTENSION IF NOT EXISTS postgis; #The PostGIS extension *must* be created in the OTM database, and NOT the template1 database. Django tests try to create postgis in the template db and will fail if it’s already there
+CREATE EXTENSION IF NOT EXISTS postgis; --The PostGIS extension *must* be created in the OTM database, and NOT the template1 database. Django tests try to create postgis in the template db and will fail if it’s already there
 \q
 ```
