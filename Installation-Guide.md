@@ -161,3 +161,35 @@ Now, we'll have to use [south](http://south.aeracode.org/) to sync and apply the
 python manage.py syncdb
 python manage.py migrate
 ```
+
+# Step 6: Run and test the Ecobenefits service
+
+We needed to run the "syncdb" command above to apply the database migrations before the ecobenefits service had the information it needs to start.
+
+```Shell
+cd /usr/local
+./ecobenefits -configpath=./ecoservice/config.gcfg
+```
+
+Now, visit a page like [http://localhost:13000/eco.json?otmcode=FICA&instanceid=1&speciesid=1&diameter=20&region=InlEmpCLM](http://localhost:13000/eco.json?otmcode=FICA&instanceid=1&speciesid=1&diameter=20&region=InlEmpCLM) (either with a browser or something like wget or curl), and you should get some JSON output describing the ecosystem benefits for a single tree! Congrats, this part works!
+
+# Step 7: Set up the unicorn upstart script
+
+TODO
+
+# Step 8: Run Django's collectstatic static files command
+
+```Shell
+cd /usr/local/otm/app/opentreemap
+python manage.py collectstatic
+```
+
+# Step 9: Set up the celery upstart script
+
+TODO
+
+# Step 10: Create log files if they don't exist yet
+
+```Shell
+ls -al /var/log | grep "otm"
+```
