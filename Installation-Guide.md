@@ -276,7 +276,7 @@ Fifth, we need to create a settings.json file like it says in the OTM2-tiler rea
 ```JavaScript
 {
     "username": "user",
-    "host": '127.0.0.1",
+    "host": "127.0.0.1",
     "password": "users_password",
     "port": "5432",
     "redishost": "127.0.0.1"
