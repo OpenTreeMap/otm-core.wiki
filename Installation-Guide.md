@@ -282,3 +282,92 @@ Fifth, we need to create a settings.json file like it says in the OTM2-tiler rea
     "redishost": "127.0.0.1"
 }
 ```
+
+Sixth, run the node package manager. This one command should get all the node libraries the tiler needs and configure them:
+```Shell
+npm install
+```
+
+# Step 14: Add tiler.conf file
+
+TODO
+
+# Step 16: Add nginx configs for the tiler
+/etc/nginx/includes/locations/tiler
+/etc/nginx/includes/upstreams/tiler
+TODO
+
+# Step 17: Install a mail server
+
+Sendmail tends to work OK:
+```Shell
+apt-get install sendmail
+```
+
+# Step 18: Install and configure the Redis server
+
+```Shell
+apt-get install redis-server
+```
+
+We'll need to add a /etc/redis/redis.conf file TODO
+And an /etc/logrotate.d/redis TODO
+
+After creating the last file, make sure it's properly owned by root:
+```Shell
+chown root:root /etc/logrotate.d/redis
+chmod 0644 /etc/logrotate.d/redis
+```
+
+# Step 19: (optional, for testing/dev) Install dependencies for running the selenium tests
+
+Make sure you already installed the test-requirements.txt file previously!
+
+```Shell
+apt-get install firefox
+apt-get install xvfb
+```
+
+# Step 20: Create an OTM system user
+
+```Shell
+cd /usr/local/otm/app/opentreemap
+#with your virtualenv activated (source env/bin/activate)
+python manage.py create_system_user
+```
+
+#Step 21: Fabric, grunt, and npm
+
+"fab me static" will run grunt and npm to collect/compile all the front-end CSS/JS/etc. If you're not already root, you'll need a password. The "me" option makes fabric use the localhost (ie, we're not deploying to a remote machine).
+
+```Shell
+pip install fabric
+fab me static
+```
+
+Next, install and use grunt:
+
+```Shell
+npm install -g grunt-cli
+cd /usr/local/otm/app #this is wherever the package.json file lives that grunt uses
+npm install
+python manage.py collectstatic
+```
+
+#Step 22: Create an OTM instance!
+
+TODO - right now, there are undocumented options for this command that need to be fixed (some were in #1414 )
+```Shell
+python manage.py create_instance
+```
+
+#Step 23: Restart all services!
+
+```Shell
+service nginx restart
+service otm-unicorn restart
+service sendmail restart
+service redis-server restart
+```
+
+With any luck, your OpenTreeMap install should be running on localhost!
