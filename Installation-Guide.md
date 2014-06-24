@@ -204,18 +204,18 @@ We need these 5 files:
 * /var/log/otm-unicorn.log
 
 See any that are missing from what your 'ls' command showed you and the list above? Add them with:
-``Shell
+```Shell
 touch /var/log/otm-whatever.log
-``
+```
 
 Now, we need to make sure the files are owned by your main Ubuntu user account (ie, not root):
-``Shell
+```Shell
 chown your_user_here:your_user_here /var/log/otm-celery.log
 chown your_user_here:your_user_here /var/log/otm-django.log
 chown your_user_here:your_user_here /var/log/otm-django-request.log
 chown your_user_here:your_user_here /var/log/otm-eco.log
 chown your_user_here:your_user_here /var/log/otm-unicorn.log
-``
+```
 
 # Step 11: Add and edit the nginx definitions
 /etc/nginx/includes/upstreams/app
@@ -223,10 +223,10 @@ chown your_user_here:your_user_here /var/log/otm-unicorn.log
 TODO
 
 # Step 12: Restart nginx and the gunicorn servers and test
-``Shell
+```Shell
 service nginx restart
 service otm-unicorn restart
-``
+```
 Test it! Go to [localhost](http://localhost/) in a browser (or [localhost:12000](http://localhost:12000/)) and you should see the basic beginnings of an OpenTreeMap page!
 
 # Step 13: Install the OTM2-tiler map tiler project
@@ -234,25 +234,25 @@ Test it! Go to [localhost](http://localhost/) in a browser (or [localhost:12000]
 For the [OTM2-tiler](https://github.com/OpenTreeMap/otm2-tiler) project, we're going to need to add a few aptitude repositories, apt-get a bunch of things, and get and install Node.JS.
 
 First, the repositories:
-``Shell
+```Shell
 add-apt-repository ppa:mapnik/boost
 add-apt-repository ppa:mapnik/v2.1.0
-``
+```
 
 Second, install the dependencies:
-``Shell
+```Shell
 apt-get install libboost-dev libboost-filesystem-dev libboost-program-options-dev libboost-python-dev libboost-regex-dev libboost-system-dev libboost-thread-dev
 
 apt-get install libsigc++-2.0-dev libmapnik-dev mapnik-utils
-``
+```
 
 Third, get and untar the right version of Node.JS:
-``Shell
+```Shell
 cd /usr/local
 mkdir /usr/local/node
 wget http://nodejs.org/dist/v0.10.26/node-v0.10.26-linux-x64.tar.gz -O node.tar.gz
 tar xvf node.tar.gz --strip-components=1 -C /usr/local
-``
+```
 
 The tar command above will create the following files and directories in /usr/local:
 * ChangeLog
@@ -265,15 +265,15 @@ The tar command above will create the following files and directories in /usr/lo
 * share/man/man1/node.1
 
 Fourth, we need to grab the OTM2-tiler code from Github:
-``Shell
+```Shell
 cd /usr/local
 git clone https://github.com/OpenTreeMap/OTM2-tiler.git
 mv OTM2-tiler tiler #change the cloned directory name
 cd tiler
-``
+```
 
 Fifth, we need to create a settings.json file like it says in the OTM2-tiler readme. These values may be similar or different to yours:
-``JavaScript
+```JavaScript
 {
     "username": "user",
     "host": '127.0.0.1",
@@ -281,4 +281,4 @@ Fifth, we need to create a settings.json file like it says in the OTM2-tiler rea
     "port": "5432",
     "redishost": "127.0.0.1"
 }
-``
+```
