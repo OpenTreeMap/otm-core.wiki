@@ -1,4 +1,4 @@
-This page is a work in progress and will be updated soon (mind the TODOs for now). This guide assumes use of Ubuntu 12.04.
+This page is a work in progress and will be updated soon (mind the TODOs for now). This guide assumes use of 64-bit Ubuntu 12.04. **IMPORTANT:** OpenTreeMap2 will ONLY work on 64-bit Ubuntu. Do not attempt with 32-bit.
 
 # Step 1: Install basics.
 
@@ -61,7 +61,26 @@ exit
 apt-get install nginx
 ```
 
-TODO add nginx.conf, otm.conf step here
+Create/add an /etc/nginx/nginx.conf file based on the default (TODO, this still needs to be added to the repo), and add a proxy_cache_path line. Something similar to the below should do it:
+```Nginx
+proxy_cache_path /var/cache/nginx levels=1:2 keys_zone=one:300m inactive=21600m;
+```
+
+We'll also need to create/add an /etc/nginx/sites-available/otm.conf file (TODO, we will add a default file to the repo later). It should define a server for the OTM app and some other details like the below:
+
+```Nginx
+include includes/upstreams/*;
+
+server {
+  listen 80 default_server;
+  
+  client_max_body_size 20M;
+
+  include includes/locations/*;
+}
+```
+
+Once we've added the file in the sites-available directory, we need to symlink it to the sites-enabled directory to enable it to be served by nginx:
 
 ```Shell
 cd /etc/nginx
@@ -83,7 +102,7 @@ chown www-data:www-data /var/cache/nginx
 
 # Step 4: Install the ecobenefits project
 
-The [ecobenefits repo](https://github.com/OpenTreeMap/ecobenefits) is written in the Go language, so we'll need to install Go as well.
+The [ecobenefits repo](https://github.com/OpenTreeMap/ecobenefits) is written in the [Go language](http://golang.org/), so we'll need to install Go as well.
 
 ```Shell
 apt-get install gettext libfreetype6-dev libjpeg-dev zlib1g-dev libpq-dev python-dev libxml2-dev libgeos-dev libproj-dev libgdal1-dev build-essential #most of these aside from the first two should already be installed
@@ -94,7 +113,7 @@ ln -s /usr/lib/x86_64-linux-gnu/libfreetype.so /usr/lib/libfreetype.so
 ln -s /usr/lib/x86_64-linux-gnu/libz.so /usr/lib/libz.so
 ```
 
-Now we'll go about downloading and setting up Go:
+Now we'll go about downloading and setting up Go v1.2:
 
 ```Shell
 wget "https://go.googlecode.com/files/go1.2.linux-amd64.tar.gz" -O /tmp/go.tar.gz
@@ -123,9 +142,24 @@ go get github.com/OpenTreeMap/ecobenefits # -v flag for verbose optional
 go build github.com/OpenTreeMap/ecobenefits
 ```
 
-TODO add step about ecoservice/config.gfcg
+Create/add a /usr/local/ecoservice/config.gcfg file (TODO add default file to the repo) with similar information to the below:
 
-Now, we'll have to give the ecoservice Go code the data to use:
+```
+[database]
+user=otm                
+database=otm                
+password=otm                    
+host=localhost           
+
+[server]
+host=127.0.0.1
+port=13000        
+
+[data]
+path=/usr/local/ecoservice/data/
+```
+
+Now, we'll have to give the ecoservice Go code the data to use, and put it in the directory we just defined in the config.gcfg file:
 
 ```Shell
 mkdir /usr/local/tmp
@@ -134,11 +168,27 @@ git clone https://github.com/OpenTreeMap/ecobenefits.git
 cp -r ecobenefits/data /usr/local/ecoservice/ #copy data dir over
 ```
 
-TODO add step about /etc/init/ecoservice.conf
+We'll need to add an [upstart](http://upstart.ubuntu.com/index.html) script for the ecoservice. (TODO include default in repo) Similar information to the below in a file like /etc/init/ecoservice.conf should do it:
+
+```
+description "Eco benefit service"
+
+start on runlevel [2345]
+stop on runlevel [!2345]
+
+respawn
+respawn limit 50 5
+
+kill timeout 5
+
+chdir /usr/local/ecoservice
+
+exec ./ecobenefits -configpath=./config.gcfg 2>&1 1>/var/log/otm-eco.log
+```
 
 # Step 5: Install Django and the OTM2 Django apps
 
-Now we'll clone the OTM2 repo, make a virtualenv for it, and install the requirements (for production, development, and test) in that environment.
+Now we'll clone the OTM2 repo, make a [virtualenv](http://virtualenv.readthedocs.org/en/latest/) for it, and install the requirements (for production, development, and test) in that environment.
 
 ```Shell
 mkdir /usr/local/otm
@@ -155,6 +205,24 @@ pip install -r test-requirements.txt
 
 TODO add part about editing local_settings.py file
 
+We'll need to create/add and edit a ``/usr/local/otm/app/opentreemap/opentreemap/local_settings.py`` file. This will have a lot in it (TODO - add default local_settings.py file to the repo) but the important points are detailed below:
+
+TODO spruce this example up after adding default to the repo
+```Python
+EMAIL_HOST = ‘localhost’
+EMAIL_PORT = ‘25’
+PROJECT_ROOT = ‘/usr/local/otm/app/opentreemap’
+MEDIA_ROOT = ‘/usr/local/otm/media/’
+DATABASES = { ‘default’: { …. ‘HOST’: ‘localhost’,}} #you’ll need to add your db’s info
+BROKER_URL = ‘redis://localhost:6379/’
+CELERY_RESULT_BACKEND = ‘redis://localhost:6379/’
+STATIC_ROOT = ‘/usr/local/otm/static/’
+#all “_log_level” vars to DEBUG
+# django_log to ‘/var/log/otm-django.log’
+# django_request_log to ‘/var/log/otm-django-request.log’
+# celery_log to ‘/var/log/otm-celery.log’
+```
+
 Now, we'll have to use [south](http://south.aeracode.org/) to sync and apply the OTM database migrations.
 
 ```Shell
@@ -164,7 +232,7 @@ python manage.py migrate
 
 # Step 6: Run and test the Ecobenefits service
 
-We needed to run the "syncdb" command above to apply the database migrations before the ecobenefits service had the information it needs to start.
+We needed to run the "syncdb" command above to apply the database migrations before the ecobenefits service had the information it needs to start. Let's give it a shot now!
 
 ```Shell
 cd /usr/local
@@ -175,22 +243,32 @@ Now, visit a page like [http://localhost:13000/eco.json?otmcode=FICA&instanceid=
 
 # Step 7: Set up the unicorn upstart script
 
-TODO
+We're using [Gunicorn](http://gunicorn.org/) as an app server, and we'll need an upstart script for it too. (TODO add default file to repo) Put it in /etc/init/otm-unicorn.conf, add the below:
+
+```
+chdir /usr/local/otm/app/opentreemap
+exec /usr/local/otm/env/bin/gunicorn -w 2 --log-file "/var/log/otm-unicorn.log" -b "0.0.0.0:12000" opentreemap.wsgi:application
+```
+Note there's only two lines there - the second line's "opentreemap.wsgi:application" may wrap to a third depending on how you're viewing these instructions, but it's definitely just a space and not a newline!
 
 # Step 8: Run Django's collectstatic static files command
 
 ```Shell
 cd /usr/local/otm/app/opentreemap
-python manage.py collectstatic
+python manage.py collectstatic #with virtualenv activated
 ```
 
 # Step 9: Set up the celery upstart script
 
-TODO
+We'll need to create/add another upstart script for the [celery](http://www.celeryproject.org/) daemon - put it in /etc/init/celeryd.conf (TODO add default file to repo). The line to edit is similar to the below:
+
+```
+exec /usr/local/otm/env/bin/python /usr/local/otm/app/opentreemap/manage.py celeryd
+```
 
 # Step 10: Create log files if they don't exist yet
 
-We'll do a quick listing of the log directory and pipe it through grep to see which logs already exist.
+We'll do a quick listing of the log directory and pipe it through grep to see which log files were already created.
 
 ```Shell
 ls -al /var/log | grep "otm"
@@ -217,21 +295,51 @@ chown your_user_here:your_user_here /var/log/otm-eco.log
 chown your_user_here:your_user_here /var/log/otm-unicorn.log
 ```
 
-# Step 11: Add and edit the nginx definitions
-/etc/nginx/includes/upstreams/app
-/etc/nginx/includes/locations/app
-TODO
+# Step 11: Add and edit the nginx includes
+
+We need to add two more files for nginx - akin to /etc/nginx/includes/upstreams/app and /etc/nginx/includes/locations/app. (TODO - add default files to repo)
+
+upstreams/app will look something like this:
+```
+upstream app {
+   server localhost:12000;
+}
+```
+
+And locations/app will look similar to this:
+```
+location /static/ {
+  alias /usr/local/otm/static/;
+}
+
+location /media/ {
+  alias /usr/local/otm/media/;
+}
+
+location / {
+  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  proxy_set_header Host $http_host;
+  proxy_redirect off;
+
+  if (!-f $request_filename) {
+    proxy_pass http://app;
+    break;
+  }
+}
+```
 
 # Step 12: Restart nginx and the gunicorn servers and test
+
 ```Shell
 service nginx restart
 service otm-unicorn restart
 ```
+
 Test it! Go to [localhost](http://localhost/) in a browser (or [localhost:12000](http://localhost:12000/)) and you should see the basic beginnings of an OpenTreeMap page!
 
 # Step 13: Install the OTM2-tiler map tiler project
 
-For the [OTM2-tiler](https://github.com/OpenTreeMap/otm2-tiler) project, we're going to need to add a few aptitude repositories, apt-get a bunch of things, and get and install Node.JS.
+For the [OTM2-tiler](https://github.com/OpenTreeMap/otm2-tiler) project, we're going to need to add a few aptitude repositories, apt-get install a bunch of dependencies, and get and install Node.JS.
 
 First, the repositories:
 ```Shell
@@ -246,7 +354,7 @@ apt-get install libboost-dev libboost-filesystem-dev libboost-program-options-de
 apt-get install libsigc++-2.0-dev libmapnik-dev mapnik-utils
 ```
 
-Third, get and untar the right version of Node.JS:
+Third, get and untar the right version (v0.10.26 works well) of Node.JS:
 ```Shell
 cd /usr/local
 mkdir /usr/local/node
@@ -268,11 +376,11 @@ Fourth, we need to grab the OTM2-tiler code from Github:
 ```Shell
 cd /usr/local
 git clone https://github.com/OpenTreeMap/OTM2-tiler.git
-mv OTM2-tiler tiler #change the cloned directory name
+mv OTM2-tiler tiler #change the cloned directory name just to make it simpler
 cd tiler
 ```
 
-Fifth, we need to create a settings.json file like it says in the OTM2-tiler readme. These values may be similar or different to yours:
+Fifth, we need to create a settings.json file like it says in the OTM2-tiler readme. (TODO - include default in repo?) These values may be similar or different to yours:
 ```JavaScript
 {
     "username": "user",
@@ -288,18 +396,38 @@ Sixth, run the node package manager. This one command should get all the node li
 npm install
 ```
 
-# Step 14: Add tiler.conf file
+# Step 14: Add tiler upstart script
 
-TODO
+Another upstart script! This one should be something like /etc/init/tiler.conf (TODO - add default file to repo) and has one line of note to edit:
 
-# Step 16: Add nginx configs for the tiler
-/etc/nginx/includes/locations/tiler
-/etc/nginx/includes/upstreams/tiler
-TODO
+```
+chdir /usr/local/tiler
+```
+
+# Step 16: Add nginx includes for the tiler
+
+Similar to step 11, we need to add two more include files to show nginx where our tiler is - /etc/nginx/includes/locations/tiler and /etc/nginx/includes/upstreams/tiler will work. (TODO - include defaults in repo)
+
+upstreams/tiler will look like this:
+```
+upstream tile {
+    server localhost:4000;
+}
+```
+
+locations/tiler has these lines of note to edit:
+```
+location /tile/ {
+…
+proxy_cache one;
+proxy_pass http://tile/;
+}
+```
 
 # Step 17: Install a mail server
 
-Sendmail tends to work OK:
+Sendmail tends to work well:
+
 ```Shell
 apt-get install sendmail
 ```
@@ -310,8 +438,9 @@ apt-get install sendmail
 apt-get install redis-server
 ```
 
-We'll need to add a /etc/redis/redis.conf file TODO
-And an /etc/logrotate.d/redis TODO
+We'll need to add an upstart script for redis at /etc/redis/redis.conf too. (TODO - add default to repo)
+
+And it's a good idea to add a [logrotate](http://www.techrepublic.com/article/manage-linux-log-files-with-logrotate/) config for redis at /etc/logrotate.d/redis too (TODO - add default file to repo)
 
 After creating the last file, make sure it's properly owned by root:
 ```Shell
@@ -357,6 +486,7 @@ python manage.py collectstatic
 #Step 22: Create an OTM instance!
 
 TODO - right now, there are undocumented options for this command that need to be fixed (some were in #1414 )
+
 ```Shell
 python manage.py create_instance
 ```
