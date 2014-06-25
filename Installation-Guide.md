@@ -1,5 +1,7 @@
 This page is a work in progress and will be updated soon (mind the TODOs for now). This guide assumes use of 64-bit Ubuntu 12.04. **IMPORTANT:** OpenTreeMap2 will ONLY work on 64-bit Ubuntu. Do not attempt with 32-bit.
 
+There are several config files, upstart scripts, and other small files that you'll need to copy/get from the [otm2-vagrant project's "scripts" directory](https://github.com/OpenTreeMap/otm2-vagrant/tree/master/configs). We'll link to them here when you need them.
+
 # Step 1: Install basics.
 
 The vast majority of commands in this guide require superuser permissions. If you're comfortable, go ahead and `sudo su` to change to the root user to save yourself some repetitive sudo'ing.
@@ -61,12 +63,12 @@ exit
 apt-get install nginx
 ```
 
-Create/add an /etc/nginx/nginx.conf file based on the default (TODO, this still needs to be added to the repo), and add a proxy_cache_path line. Something similar to the below should do it:
+Create/add an /etc/nginx/nginx.conf file based on the [default in the otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant/tree/master/configs) (TODO - it's not there?), and add a proxy_cache_path line. Something similar to the below should do it:
 ```Nginx
 proxy_cache_path /var/cache/nginx levels=1:2 keys_zone=one:300m inactive=21600m;
 ```
 
-We'll also need to create/add an /etc/nginx/sites-available/otm.conf file (TODO, we will add a default file to the repo later). It should define a server for the OTM app and some other details like the below:
+We'll also need to create/add an /etc/nginx/sites-available/otm.conf file like the [default in the otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/etc/nginx/sites-available/otm.conf). It should define a server for the OTM app and some other details like the below:
 
 ```Nginx
 include includes/upstreams/*;
@@ -142,7 +144,7 @@ go get github.com/OpenTreeMap/ecobenefits # -v flag for verbose optional
 go build github.com/OpenTreeMap/ecobenefits
 ```
 
-Create/add a /usr/local/ecoservice/config.gcfg file (TODO add default file to the repo) with similar information to the below:
+Create/add a /usr/local/ecoservice/config.gcfg file like the [default in the otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/usr/local/ecoservice/config.gcfg) with similar information to the below:
 
 ```
 [database]
@@ -168,7 +170,7 @@ git clone https://github.com/OpenTreeMap/ecobenefits.git
 cp -r ecobenefits/data /usr/local/ecoservice/ #copy data dir over
 ```
 
-We'll need to add an [upstart](http://upstart.ubuntu.com/index.html) script for the ecoservice. (TODO include default in repo) Similar information to the below in a file like /etc/init/ecoservice.conf should do it:
+We'll need to add an [upstart](http://upstart.ubuntu.com/index.html) script for the ecoservice like the [default in the otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/etc/init/ecoservice.conf). Similar information to the below in a file like /etc/init/ecoservice.conf should do it:
 
 ```
 description "Eco benefit service"
@@ -203,11 +205,9 @@ pip install -r dev-requirements.txt
 pip install -r test-requirements.txt
 ```
 
-TODO add part about editing local_settings.py file
+We'll need to create/add and edit a ``/usr/local/otm/app/opentreemap/opentreemap/local_settings.py`` file like the [default in the otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/usr/local/otm/app/opentreemap/opentreemap/local_settings.py). This will have a lot in it (TODO - check that otm2-vagrant covers everything) but the important points are detailed below:
 
-We'll need to create/add and edit a ``/usr/local/otm/app/opentreemap/opentreemap/local_settings.py`` file. This will have a lot in it (TODO - add default local_settings.py file to the repo) but the important points are detailed below:
-
-TODO spruce this example up after adding default to the repo
+TODO spruce this example up, check with what's in otm2-vagrant
 ```Python
 EMAIL_HOST = ‘localhost’
 EMAIL_PORT = ‘25’
@@ -243,7 +243,7 @@ Now, visit a page like [http://localhost:13000/eco.json?otmcode=FICA&instanceid=
 
 # Step 7: Set up the unicorn upstart script
 
-We're using [Gunicorn](http://gunicorn.org/) as an app server, and we'll need an upstart script for it too. (TODO add default file to repo) Put it in /etc/init/otm-unicorn.conf, add the below:
+We're using [Gunicorn](http://gunicorn.org/) as an app server, and we'll need an upstart script for it too like the [default in the otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/etc/init/otm-unicorn.conf). Put it in something like /etc/init/otm-unicorn.conf, check for the below:
 
 ```
 chdir /usr/local/otm/app/opentreemap
@@ -260,7 +260,7 @@ python manage.py collectstatic #with virtualenv activated
 
 # Step 9: Set up the celery upstart script
 
-We'll need to create/add another upstart script for the [celery](http://www.celeryproject.org/) daemon - put it in /etc/init/celeryd.conf (TODO add default file to repo). The line to edit is similar to the below:
+We'll need to create/add another upstart script for the [celery](http://www.celeryproject.org/) daemon - put it in /etc/init/celeryd.conf like the [default in the otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/etc/init/celeryd.conf). The key line to check with your install is below:
 
 ```
 exec /usr/local/otm/env/bin/python /usr/local/otm/app/opentreemap/manage.py celeryd
@@ -297,7 +297,7 @@ chown your_user_here:your_user_here /var/log/otm-unicorn.log
 
 # Step 11: Add and edit the nginx includes
 
-We need to add two more files for nginx - akin to /etc/nginx/includes/upstreams/app and /etc/nginx/includes/locations/app. (TODO - add default files to repo)
+We need to add two more files for nginx - akin to the defaults in otm2-vagrant for [/etc/nginx/includes/upstreams/app](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/etc/nginx/includes/upstreams/app) and [/etc/nginx/includes/locations/app](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/etc/nginx/includes/locations/app).
 
 upstreams/app will look something like this:
 ```
@@ -307,6 +307,7 @@ upstream app {
 ```
 
 And locations/app will look similar to this:
+(TODO fix inconsistencies)
 ```
 location /static/ {
   alias /usr/local/otm/static/;
@@ -380,7 +381,7 @@ mv OTM2-tiler tiler #change the cloned directory name just to make it simpler
 cd tiler
 ```
 
-Fifth, we need to create a settings.json file like it says in the OTM2-tiler readme. (TODO - include default in repo?) These values may be similar or different to yours:
+Fifth, we need to create a settings.json file like it says in the OTM2-tiler readme. (TODO - include default in that repo?) These values may be similar or different to yours:
 ```JavaScript
 {
     "username": "user",
@@ -398,7 +399,7 @@ npm install
 
 # Step 14: Add tiler upstart script
 
-Another upstart script! This one should be something like /etc/init/tiler.conf (TODO - add default file to repo) and has one line of note to edit:
+Another upstart script! This one should be something like the [/etc/init/tiler.conf in the otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/etc/init/tiler.conf) and has one line of note to check with your install:
 
 ```
 chdir /usr/local/tiler
@@ -406,7 +407,7 @@ chdir /usr/local/tiler
 
 # Step 16: Add nginx includes for the tiler
 
-Similar to step 11, we need to add two more include files to show nginx where our tiler is - /etc/nginx/includes/locations/tiler and /etc/nginx/includes/upstreams/tiler will work. (TODO - include defaults in repo)
+Similar to step 11, we need to add two more include files to show nginx where our tiler is - /etc/nginx/includes/locations/tiler and /etc/nginx/includes/upstreams/tiler. The otm2-vagrant project has defaults for [locations/tiler](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/etc/nginx/includes/locations/tiler) and [upstreams/tiler](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/etc/nginx/includes/locations/tiler).
 
 upstreams/tiler will look like this:
 ```
@@ -415,7 +416,8 @@ upstream tile {
 }
 ```
 
-locations/tiler has these lines of note to edit:
+locations/tiler has these lines of note:
+(TODO fix inconsistencies)
 ```
 location /tile/ {
 …
@@ -438,9 +440,9 @@ apt-get install sendmail
 apt-get install redis-server
 ```
 
-We'll need to add an upstart script for redis at /etc/redis/redis.conf too. (TODO - add default to repo)
+We'll need to add an upstart script for redis at /etc/redis/redis.conf too. (TODO - do we need this? not in otm2-vagrant)
 
-And it's a good idea to add a [logrotate](http://www.techrepublic.com/article/manage-linux-log-files-with-logrotate/) config for redis at /etc/logrotate.d/redis too (TODO - add default file to repo)
+And it's a good idea to add a [logrotate](http://www.techrepublic.com/article/manage-linux-log-files-with-logrotate/) config for redis at /etc/logrotate.d/redis too (TODO - not in otm2-vagrant, is it needed?)
 
 After creating the last file, make sure it's properly owned by root:
 ```Shell
