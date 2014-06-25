@@ -1,4 +1,6 @@
-This page is a work in progress and will be updated soon (mind the TODOs for now). This guide assumes use of 64-bit Ubuntu 12.04. **IMPORTANT:** OpenTreeMap2 will ONLY work on 64-bit Ubuntu. Do not attempt with 32-bit.
+If your intention is to set up OTM2 for development and contributing to the open source project, instead of using this guide, we recommend you use the [otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant) instead of following these steps. That will get you a "dev env" much more quickly!
+
+This page is a work in progress and will be updated (mind the TODOs for now). This guide assumes use of 64-bit Ubuntu 12.04. **IMPORTANT:** OpenTreeMap2 will ONLY work on 64-bit Ubuntu. Do not attempt with 32-bit.
 
 There are several config files, upstart scripts, and other small files that you'll need to copy/get from the [otm2-vagrant project's "scripts" directory](https://github.com/OpenTreeMap/otm2-vagrant/tree/master/configs). We'll link to them here when you need them.
 
@@ -63,7 +65,7 @@ exit
 apt-get install nginx
 ```
 
-Create/add an /etc/nginx/nginx.conf file based on the [default in the otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant/tree/master/configs) (TODO - it's not there?), and add a proxy_cache_path line. Something similar to the below should do it:
+Create/add an /etc/nginx/nginx.conf file based on the [default in the otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant/tree/master/configs) (TODO - not in otm2-vagrant b/c it just goes with the defaults, the proxy_cache_path line is not necessary), and add a proxy_cache_path line. Something similar to the below should do it:
 ```Nginx
 proxy_cache_path /var/cache/nginx levels=1:2 keys_zone=one:300m inactive=21600m;
 ```
@@ -205,7 +207,7 @@ pip install -r dev-requirements.txt
 pip install -r test-requirements.txt
 ```
 
-We'll need to create/add and edit a ``/usr/local/otm/app/opentreemap/opentreemap/local_settings.py`` file like the [default in the otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/usr/local/otm/app/opentreemap/opentreemap/local_settings.py). This will have a lot in it (TODO - check that otm2-vagrant covers everything) but the important points are detailed below:
+We'll need to create/add and edit a ``/usr/local/otm/app/opentreemap/opentreemap/local_settings.py`` file like the [default in the otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/usr/local/otm/app/opentreemap/opentreemap/local_settings.py). This will have a lot in it (TODO - otm2-vagrant doesn't have email_host settings or log settings, but these are greater than MVP) but the important points are detailed below:
 
 TODO spruce this example up, check with what's in otm2-vagrant
 ```Python
@@ -307,7 +309,7 @@ upstream app {
 ```
 
 And locations/app will look similar to this:
-(TODO fix inconsistencies)
+(TODO inconsistencies with what's in otm2-vagrant because of load balancer and proxy)
 ```
 location /static/ {
   alias /usr/local/otm/static/;
@@ -381,7 +383,7 @@ mv OTM2-tiler tiler #change the cloned directory name just to make it simpler
 cd tiler
 ```
 
-Fifth, we need to create a settings.json file like it says in the OTM2-tiler readme. (TODO - include default in that repo?) These values may be similar or different to yours:
+Fifth, we need to create a settings.json file like it says in the OTM2-tiler readme. These values may be similar or different to yours:
 ```JavaScript
 {
     "username": "user",
@@ -417,7 +419,7 @@ upstream tile {
 ```
 
 locations/tiler has these lines of note:
-(TODO fix inconsistencies)
+(TODO inconsistencies in otm2-vagrant b/c of load balancer)
 ```
 location /tile/ {
 …
@@ -440,9 +442,7 @@ apt-get install sendmail
 apt-get install redis-server
 ```
 
-We'll need to add an upstart script for redis at /etc/redis/redis.conf too. (TODO - do we need this? not in otm2-vagrant)
-
-And it's a good idea to add a [logrotate](http://www.techrepublic.com/article/manage-linux-log-files-with-logrotate/) config for redis at /etc/logrotate.d/redis too (TODO - not in otm2-vagrant, is it needed?)
+And it's a good idea if you're moving to production to add a [logrotate](http://www.techrepublic.com/article/manage-linux-log-files-with-logrotate/) config for redis at /etc/logrotate.d/redis too.
 
 After creating the last file, make sure it's properly owned by root:
 ```Shell
@@ -488,7 +488,7 @@ python manage.py collectstatic
 #Step 22: Create an OTM instance!
 
 TODO - right now, there are undocumented options for this command that need to be fixed (some were in #1414 )
-
+(all options are in "-h"...bug in this, branch merge is pending)
 ```Shell
 python manage.py create_instance
 ```
