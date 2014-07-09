@@ -65,7 +65,8 @@ exit
 apt-get install nginx
 ```
 
-Create/add an /etc/nginx/nginx.conf file based on the [default in the otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant/tree/master/configs) (TODO - not in otm2-vagrant b/c it just goes with the defaults, the proxy_cache_path line is not necessary), and add a proxy_cache_path line. Something similar to the below should do it:
+Create/add an /etc/nginx/nginx.conf file based on the [default in the otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant/tree/master/configs) If you're aiming for a production environment, you may want to add a proxy_cache_path line similar to the below:
+
 ```Nginx
 proxy_cache_path /var/cache/nginx levels=1:2 keys_zone=one:300m inactive=21600m;
 ```
@@ -207,9 +208,9 @@ pip install -r dev-requirements.txt
 pip install -r test-requirements.txt
 ```
 
-We'll need to create/add and edit a ``/usr/local/otm/app/opentreemap/opentreemap/local_settings.py`` file like the [default in the otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/usr/local/otm/app/opentreemap/opentreemap/local_settings.py). This will have a lot in it (TODO - otm2-vagrant doesn't have email_host settings or log settings, but these are greater than MVP) but the important points are detailed below:
+We'll need to create/add and edit a ``/usr/local/otm/app/opentreemap/opentreemap/local_settings.py`` file like the [default in the otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/usr/local/otm/app/opentreemap/opentreemap/local_settings.py). A production local_settings.py file can have a lot in it, but the important points are detailed below:
 
-TODO spruce this example up, check with what's in otm2-vagrant
+TODO spruce this example up
 ```Python
 EMAIL_HOST = ‘localhost’
 EMAIL_PORT = ‘25’
@@ -219,7 +220,7 @@ DATABASES = { ‘default’: { …. ‘HOST’: ‘localhost’,}} #you’ll nee
 BROKER_URL = ‘redis://localhost:6379/’
 CELERY_RESULT_BACKEND = ‘redis://localhost:6379/’
 STATIC_ROOT = ‘/usr/local/otm/static/’
-#all “_log_level” vars to DEBUG
+#all “_log_level” vars to DEBUG for production envs
 # django_log to ‘/var/log/otm-django.log’
 # django_request_log to ‘/var/log/otm-django-request.log’
 # celery_log to ‘/var/log/otm-celery.log’
@@ -301,35 +302,6 @@ chown your_user_here:your_user_here /var/log/otm-unicorn.log
 
 We need to add two more files for nginx - akin to the defaults in otm2-vagrant for [/etc/nginx/includes/upstreams/app](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/etc/nginx/includes/upstreams/app) and [/etc/nginx/includes/locations/app](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/etc/nginx/includes/locations/app).
 
-upstreams/app will look something like this:
-```
-upstream app {
-   server localhost:12000;
-}
-```
-
-And locations/app will look similar to this:
-(TODO inconsistencies with what's in otm2-vagrant because of load balancer and proxy)
-```
-location /static/ {
-  alias /usr/local/otm/static/;
-}
-
-location /media/ {
-  alias /usr/local/otm/media/;
-}
-
-location / {
-  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-  proxy_set_header Host $http_host;
-  proxy_redirect off;
-
-  if (!-f $request_filename) {
-    proxy_pass http://app;
-    break;
-  }
-}
-```
 
 # Step 12: Restart nginx and the gunicorn servers and test
 
@@ -409,24 +381,7 @@ chdir /usr/local/tiler
 
 # Step 16: Add nginx includes for the tiler
 
-Similar to step 11, we need to add two more include files to show nginx where our tiler is - /etc/nginx/includes/locations/tiler and /etc/nginx/includes/upstreams/tiler. The otm2-vagrant project has defaults for [locations/tiler](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/etc/nginx/includes/locations/tiler) and [upstreams/tiler](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/etc/nginx/includes/locations/tiler).
-
-upstreams/tiler will look like this:
-```
-upstream tile {
-    server localhost:4000;
-}
-```
-
-locations/tiler has these lines of note:
-(TODO inconsistencies in otm2-vagrant b/c of load balancer)
-```
-location /tile/ {
-…
-proxy_cache one;
-proxy_pass http://tile/;
-}
-```
+Similar to step 11, we need to add two more include files to show nginx where our tiler is - /etc/nginx/includes/locations/tiler and /etc/nginx/includes/upstreams/tiler. The otm2-vagrant project has defaults for [locations/tiler](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/etc/nginx/includes/locations/tiler) and [upstreams/tiler](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/etc/nginx/includes/upstreams/tiler).
 
 # Step 17: Install a mail server
 
@@ -487,6 +442,7 @@ python manage.py collectstatic
 
 #Step 22: Create an OTM instance!
 
+You'll need to use manage.py's create_instance command.
 TODO - right now, there are undocumented options for this command that need to be fixed (some were in #1414 )
 (all options are in "-h"...bug in this, branch merge is pending)
 ```Shell
