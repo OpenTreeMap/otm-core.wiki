@@ -147,7 +147,7 @@ go get github.com/OpenTreeMap/ecobenefits # -v flag for verbose optional
 go build github.com/OpenTreeMap/ecobenefits
 ```
 
-Create/add a /usr/local/ecoservice/config.gcfg file like the [default in the otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/usr/local/ecoservice/config.gcfg) with similar information to the below:
+Create/add a /usr/local/ecoservice/config.gcfg file like the [default in the otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/usr/local/ecoservice/config.gcfg) with similar information to the below. Make sure you update your values for database user, name, and password:
 
 ```
 [database]
