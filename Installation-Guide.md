@@ -229,6 +229,7 @@ STATIC_ROOT = ‘/usr/local/otm/static/’
 Now, we'll have to use [south](http://south.aeracode.org/) to sync and apply the OTM database migrations.
 
 ```Shell
+cd /usr/local/otm/app/opentreemap #the folder with manage.py in it
 python manage.py syncdb
 python manage.py migrate
 ```
