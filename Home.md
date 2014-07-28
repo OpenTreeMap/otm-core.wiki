@@ -4,7 +4,7 @@ OpenTreeMap is released under the terms of the GNU General Public License versio
 
 OpenTreeMap is also available as a hosted, subscription service ("SaaS") at [OpenTreeMap.org](http://www.opentreemap.org/).
 
-Want to contribute? Check out our [How to Get Involved](wiki/How-to-Get-Involved) page to get some ideas on how to start. Once you're at the point where you'd like to contribute back some code, make sure you read and return to Azavea a signed copy of our [Contributor License Agreement](wiki/Contributor-License-Agreement).
+Want to contribute? Check out our [[How to Get Involved]] page to get some ideas on how to start. Once you're at the point where you'd like to contribute back some code, make sure you read and return to Azavea a signed copy of our [Contributor License Agreement](wiki/Contributor-License-Agreement).
 
 ### Installation Guides (Start here!)
 
