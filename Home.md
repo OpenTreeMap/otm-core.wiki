@@ -1,21 +1,22 @@
-OpenTreeMap is open source software for collaborative, geography-enabled urban tree inventory. OpenTreeMap provides an easy-to-use public inventorying platform that enables individuals, organizations, and governments to collaboratively contribute to an interactive and dynamic map of a community’s tree population.  OpenTreeMap is a project of [Azavea](http://www.azavea.com) and [Urban Ecos](http://urban-ecos.com). 
+OpenTreeMap is open source software for collaborative, geography-enabled urban tree inventory. OpenTreeMap provides an easy-to-use public inventorying platform that enables individuals, organizations, and governments to collaboratively contribute to an interactive and dynamic map of a community’s tree population.  OpenTreeMap is a project of [Azavea](http://www.azavea.com) and [Urban Ecos](http://urban-ecos.com).
 
 OpenTreeMap is released under the terms of the GNU General Public License version 3 as published by the Free Software Foundation. See http://www.gnu.org/licenses/ for more info. 
 
+This and other related repositories contain the code for "OTM2", the newest, next-generation version of the OpenTreeMap software. For archival purposes, the code for "OTM1", the previous version of the software (also known as OTM v1.0 through v1.3) is still available in a [separate repository](http://github.com/OpenTreeMap/OpenTreeMap). If you're just getting started, we highly recommend using the OTM2 code - it has been re-engineered from the ground up and the target for all current and future development.
+
 OpenTreeMap is also available as a hosted, subscription service ("SaaS") at [OpenTreeMap.org](http://www.opentreemap.org/).
 
-Want to contribute? Check out our [[How to Get Involved]] page to get some ideas on how to start. Once you're at the point where you'd like to contribute back some code, make sure you read and return to Azavea a signed copy of our [Contributor License Agreement](wiki/Contributor-License-Agreement).
+Want to contribute? Check out our [[How to Get Involved]] page to get some ideas on how to start. Once you're at the point where you'd like to contribute back some code, make sure you read and return to Azavea a signed copy of our [[Contributor License Agreement]].
 
 ### Installation Guides (Start here!)
 
-* [VM (Vagrant) based install process](wiki/Vagrant-based-Expanded-Install-Process) - Official step-by-step installation instructions for Vagrant or other virtual machines. This is the most current document (for v1.3) and covers installation from a blank machine to getting a viewable treemap in detail.
+* [[Installation Guide]]
 
 ### Other Documentation
 
-* [External Data](wiki/External-Data) - Data (ecological, trees, geographic) required by OpenTreeMap v1.2/v1.3
-* [Importing Data](wiki/Importing-Data) - Data importers and geographic considerations for v1.2/v1.3
-* [Setting up Geoserver](wiki/Setting-Up-GeoServer-for-OTM) - Detailed, community-contributed documentation about the specifics of Geoserver and OpenTreeMap.
-* [Users and Groups](wiki/Users-And-Groups) - Considerations for setting up trusted users and managers for v1.2 or v1.3
+* [[External Data]] - Data (ecological, trees, geographic) required by OpenTreeMap v1.2/v1.3
+* [[Importing Data]] - Data importers and geographic considerations for v1.2/v1.3
+* [[Users and Groups]] - Considerations for setting up trusted users and managers for v1.2 or v1.3
 
 ### Other OpenTreeMap Repositories
 * [OpenTreeMap for iOS] (https://github.com/OpenTreeMap/OpenTreeMap-iOS)
