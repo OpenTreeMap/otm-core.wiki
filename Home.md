@@ -19,6 +19,13 @@ Want to contribute? Check out our [[How to Get Involved]] page to get some ideas
 * [[Users and Groups]] - Considerations for setting up trusted users and managers for v1.2 or v1.3
 
 ### Other OpenTreeMap Repositories
+
+**Other OTM2 Components/repos**
+* [otm2-vagrant](https://github.com/OpenTreeMap/otm2-vagrant)
+* [otm2-tiler](https://github.com/OpenTreeMap/otm2-tiler)
+* [ecobenefits](https://github.com/OpenTreeMap/ecobenefits)
+
+**Mobile Apps**
 * [OpenTreeMap for iOS] (https://github.com/OpenTreeMap/OpenTreeMap-iOS)
 * [OpenTreeMap Default iOS Skin] (https://github.com/OpenTreeMap/OpenTreeMap-iOS-skin)
 * [OpenTreeMap for Android] (https://github.com/OpenTreeMap/OpenTreeMap-Android)
