@@ -4,6 +4,20 @@ This guide assumes use of 64-bit Ubuntu 12.04. **IMPORTANT:** OpenTreeMap2 will 
 
 There are several config files, upstart scripts, and other small files that you'll need to copy/get from the [otm2-vagrant project's "scripts" directory](https://github.com/OpenTreeMap/otm2-vagrant/tree/master/configs). We'll link to them here when you need them.
 
+# Table of Contents
+
+1. [Install Basics](#step-1-install-basics)
+2. [Postgres and PostGIS](#step-2-install-the-postgresql-database-and-postgis)
+3. [Django and the OTM2 Django apps](#step-3-install-django-and-the-otm2-django-apps)
+4. [Ecobenefits project](#step-4-install-the-ecobenefits-project)
+5. [otm2-tiler](#step-5-install-the-otm2-tiler)
+6. [nginx HTTP server](#step-6-install-and-configure-the-nginx-http-server)
+7. [Upstart scripts](#step-7-add-upstart-scripts-in-init)
+8. [Start up services](#step-8-all-systems-go)
+9. [Create OTM User account](#step-9-create-an-opentreemap-account)
+10. [Create treemap instance](#step-10-create-a-treemap-instance)
+11. [Visit your map!](#step-11-visit-your-map)
+
 # Step 1: Install basics.
 
 The vast majority of commands in this guide require superuser permissions. If you're comfortable, go ahead and `sudo su` to change to the root user to save yourself some repetitive sudo'ing.
@@ -270,7 +284,7 @@ wget https://raw.githubusercontent.com/OpenTreeMap/otm2-vagrant/master/configs/e
 wget https://raw.githubusercontent.com/OpenTreeMap/otm2-vagrant/master/configs/etc/nginx/includes/upstreams/tiler
 ```
 
-# Step 6: Add upstart scripts in /init
+# Step 7: Add upstart scripts in /init
 
 We'll need to add [upstart](http://upstart.ubuntu.com/index.html) scripts for ecobenefits service, the [Gunicorn](http://gunicorn.org/) app server, the [celery](http://www.celeryproject.org/) daemon, and the otm2-tiler.
 
@@ -290,7 +304,7 @@ It shouldn't be necessary, but you may want upstart to reload these scripts if f
 initctl reload-configuration
 ```
 
-# Step 7: All systems go!
+# Step 8: All systems go!
 
 Let's start all 4 services we just set up!
 
@@ -301,7 +315,7 @@ service ecoservice restart
 service nginx restart
 ```
 
-# Step 8: Create an OpenTreeMap account
+# Step 9: Create an OpenTreeMap account
 
 With any luck, things should be humming along now. Visit your OTM server in a browser (if you have a GUI environment on your server, you can go straight to http://localhost/ in Firefox). Do you see the OpenTreeMap skeleton page? Great!
 
@@ -313,7 +327,7 @@ Click it and fill out the form to create an account. Take note of your username,
 
 ![Sign up form](https://cloud.githubusercontent.com/assets/2013555/3742655/01ce3398-176c-11e4-88f6-338812a0444c.png)
 
-# Step 9: Create a treemap instance
+# Step 10: Create a treemap instance
 
 Treemaps are created via the ```create_instance``` Django management command. For example:
 
@@ -328,7 +342,7 @@ Full documentation of the options available can be seen by running:
 python manage.py create_instance -h
 ```
 
-# Step 10: Visit your map!
+# Step 11: Visit your map!
 
 Using the url_name parameter you entered in the create_instance command in the last step, visit your new map! Fire up a browser and go to http://localhost/philly/ (or whatever your url_name was), and you should see a treemap like below!
 
