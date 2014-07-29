@@ -1,6 +1,6 @@
 If your intention is to set up OTM2 for development and contributing to the open source project, instead of using this guide, we recommend you use the [otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant) instead of following these steps. That will get you a "dev env" much more quickly!
 
-This page is a work in progress and will be updated (mind the TODOs for now). This guide assumes use of 64-bit Ubuntu 12.04. **IMPORTANT:** OpenTreeMap2 will ONLY work on 64-bit Ubuntu. Do not attempt with 32-bit.
+This guide assumes use of 64-bit Ubuntu 12.04. **IMPORTANT:** OpenTreeMap2 will ONLY work on 64-bit Ubuntu. Do not attempt with 32-bit.
 
 There are several config files, upstart scripts, and other small files that you'll need to copy/get from the [otm2-vagrant project's "scripts" directory](https://github.com/OpenTreeMap/otm2-vagrant/tree/master/configs). We'll link to them here when you need them.
 
