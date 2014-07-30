@@ -11,6 +11,7 @@ Want to contribute? Check out our [[How to Get Involved]] page to get some ideas
 ### Installation Guides (Start here!)
 
 * [[Installation Guide]]
+* [[System Architecture Diagram]]
 
 ### Other OpenTreeMap Repositories
 
