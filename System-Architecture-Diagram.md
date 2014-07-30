@@ -1,6 +1,6 @@
 This is a system architecture diagram for OTM2.
 
-![otm2 system architecture diagram 1](https://cloud.githubusercontent.com/assets/2013555/3755101/af1adc12-1821-11e4-9974-5d21db21e1a6.png)
+[[images/otm2_system_architecture_diagram.png]]
 
 Changes from [the OTM1 architecture](https://github.com/OpenTreeMap/OpenTreeMap/wiki/System-Architecture-Diagram) include:
 

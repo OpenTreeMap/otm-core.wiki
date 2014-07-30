@@ -321,11 +321,11 @@ With any luck, things should be humming along now. Visit your OTM server in a br
 
 In the top right corner, there's a button to "sign up".
 
-![OpenTreeMap Sign up button](https://cloud.githubusercontent.com/assets/2013555/3742636/cfb4a608-176b-11e4-85c2-e1469f368f9a.png)
+[[images/sign_up_button.png]]
 
 Click it and fill out the form to create an account. Take note of your username, and enter a valid email so you can use the activation link that will be sent out (via sendmail):
 
-![Sign up form](https://cloud.githubusercontent.com/assets/2013555/3742655/01ce3398-176c-11e4-88f6-338812a0444c.png)
+[[images/sign_up_form.png]]
 
 # Step 10: Create a treemap instance
 
@@ -346,6 +346,6 @@ python manage.py create_instance -h
 
 Using the url_name parameter you entered in the create_instance command in the last step, visit your new map! Fire up a browser and go to http://localhost/philly/ (or whatever your url_name was), and you should see a treemap like below!
 
-![treemap_example](https://cloud.githubusercontent.com/assets/2013555/3742726/e9204876-176c-11e4-984d-45af9066362f.png)
+[[images/treemap_example.png]]
 
 Congrats!
