@@ -12,12 +12,6 @@ Want to contribute? Check out our [[How to Get Involved]] page to get some ideas
 
 * [[Installation Guide]]
 
-### Other Documentation
-
-* [[External Data]] - Data (ecological, trees, geographic) required by OpenTreeMap v1.2/v1.3
-* [[Importing Data]] - Data importers and geographic considerations for v1.2/v1.3
-* [[Users and Groups]] - Considerations for setting up trusted users and managers for v1.2 or v1.3
-
 ### Other OpenTreeMap Repositories
 
 **Other OTM2 Components/repos**
