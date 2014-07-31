@@ -27,7 +27,7 @@ apt-get update
 apt-get install python-setuptools python-software-properties git
 ```
 
-We'll add some aptitude repositories that will let us get Node.js and GIS components without building them from source, as well as some for mapnik (required by the otm2-tiler). Then run apt-get update again.
+We'll add some PPA repositories that will let us get Node.js and GIS components without building them from source, as well as some for mapnik (required by the otm2-tiler). Then run apt-get update again.
 
 ```Shell
 add-apt-repository ppa:mapnik/boost
