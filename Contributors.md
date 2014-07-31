@@ -1,4 +1,4 @@
-The following groups and individuals generously contributed code, design work, data, feedback, or other information to improve OpenTreeMap. 
+The following groups and individuals generously contributed code, design work, data, feedback, or other information to improve OpenTreeMap. In this context, by "OpenTreeMap" we mean any of the OpenTreeMap code repositories and projects, *not* just the OTM2 repository.
 
 # Organizations 
 
@@ -12,6 +12,7 @@ The following groups and individuals generously contributed code, design work, d
 
 # Individuals
 
+* Brian Alexandrowicz
 * Deborah Boyer
 * Keith Bornhorst
 * Carissa Brittain
@@ -20,16 +21,22 @@ The following groups and individuals generously contributed code, design work, d
 * Michael Harrison
 * Gabe Heafitz
 * Adam Hinz
+* Lawrence Liss
 * Josh Livni
 * Brian Jacobs
 * Steve Lamb
+* Mike Maurizi
+* Matt McFarland
 * Dan McGinnis
 * Dave Michelson
+* Rick Mohr
 * Erik Osheim
 * Kurt Pruhs
 * Jeff Schuler
+* Christopher Taylor
 * Michael Tedeschi
 * Andrew Thompson
 * Bob Troester
 * Kelaine Vargas
+* Justin Walgran
 * Christian Wolfsgruber
