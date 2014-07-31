@@ -26,7 +26,7 @@ Finally, yet another place to start which would involve more Python but less Dja
 
 **Sysadmins**
 
-If writing frontend or backend code is not for you, but you can find your way around a webserver and the Linux command line, you may be well equipped to help us out with our technical documentation on this very wiki! First, go through the [[Install Guide]] and please give any feedback on the document to athompson@azavea.com or the opentreemap-user Google Group. As someone completely new to the project, you would probably have very valuable feedback to add. What parts of the install document are confusing, should we add external resources that explain better? Is there anything that just plain doesn't work?
+If writing frontend or backend code is not for you, but you can find your way around a webserver and the Linux command line, you may be well equipped to help us out with our technical documentation on this very wiki! First, go through the [[Installation Guide]] and please give any feedback on the document to athompson@azavea.com or the opentreemap-user Google Group. As someone completely new to the project, you would probably have very valuable feedback to add. What parts of the install document are confusing, should we add external resources that explain better? Is there anything that just plain doesn't work?
 
 ## Useful Non-technical talents
 
