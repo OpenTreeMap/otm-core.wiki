@@ -124,11 +124,11 @@ pip install -r test-requirements.txt
 pip install -r dev-requirements.txt
 ```
 
-We'll need to create/add and edit a ``/usr/local/otm/app/opentreemap/opentreemap/local_settings.py`` file like the [default in the otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/usr/local/otm/app/opentreemap/opentreemap/local_settings.py).
+We'll need to create/add and edit a ``/usr/local/otm/app/opentreemap/opentreemap/settings/local_settings.py`` file like the [default in the otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/usr/local/otm/app/opentreemap/opentreemap/settings/local_settings.py).
 
 ```Shell
-cd /usr/local/otm/app/opentreemap/opentreemap
-wget https://raw.githubusercontent.com/OpenTreeMap/otm2-vagrant/master/configs/usr/local/otm/app/opentreemap/opentreemap/local_settings.py
+cd /usr/local/otm/app/opentreemap/opentreemap/settings
+wget https://raw.githubusercontent.com/OpenTreeMap/otm2-vagrant/master/configs/usr/local/otm/app/opentreemap/opentreemap/settings/local_settings.py
 ```
 
 If you chose the same database info (database name, user, password) as we did above, you won't need to edit the downloaded file. If not, edit ```local_settings.py``` accordingly.
