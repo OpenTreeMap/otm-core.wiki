@@ -13,11 +13,13 @@ The following groups and individuals generously contributed code, design work, d
 # Individuals
 
 * Brian Alexandrowicz
+* Ivan Arellano
 * Deborah Boyer
 * Keith Bornhorst
 * Carissa Brittain
 * Robert Cheetham
 * Chris Garrard
+* Sean Grant
 * Michael Harrison
 * Gabe Heafitz
 * Adam Hinz
@@ -31,8 +33,10 @@ The following groups and individuals generously contributed code, design work, d
 * Dave Michelson
 * Rick Mohr
 * Erik Osheim
+* Lauren Pittenger
 * Kurt Pruhs
 * Jeff Schuler
+* Elizabeth Stellato
 * Christopher Taylor
 * Michael Tedeschi
 * Andrew Thompson
