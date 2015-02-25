@@ -62,6 +62,8 @@ apt-get install xvfb firefox
 
 # Step 2: Install the PostgreSQL database and PostGIS
 
+OTM2 requires PostgreSQL 9.1+ and PostGIS 2.0+.
+
 ```Shell
 apt-get install postgresql postgresql-server-dev-9.1 postgresql-contrib postgresql-9.1-postgis-2.0
 ```
