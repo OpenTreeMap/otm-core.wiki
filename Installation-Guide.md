@@ -221,7 +221,7 @@ cd /usr/local/tiler
 npm install
 ```
 
-Finally, as described in the [otm2-tiler readme](https://github.com/OpenTreeMap/OTM2-tiler/blob/master/README.md), we'll need a ```settings.json``` file in the ```/usr/local/tiler``` directory. This can be from the otm2-vagrant project - just make sure the values reflect those for your own Postgres database:
+Finally, as described in the [otm2-tiler readme](https://github.com/OpenTreeMap/OTM2-tiler/blob/master/README.md), we'll need a ```settings.json``` file in the ```/usr/local/tiler``` directory. This can be from the otm2-vagrant project - just make sure the values reflect those for your own Postgres database: Also, the tiler relies on the database name coming from the url string encoded in  treemap.js. Search for "/database/otm" and replace with "/database/your_database_name". 
 
 ```Shell
 wget https://raw.githubusercontent.com/OpenTreeMap/otm2-vagrant/master/configs/usr/local/tiler/settings.json
