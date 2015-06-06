@@ -48,7 +48,7 @@ Finally, let's get the GIS package dependencies required by Geodjango and PostGI
 
 ```Shell
 apt-get install gettext libgeos-dev libproj-dev libgdal1-dev build-essential python-pip python-dev
-apt-get install libfreetype6-dev zlib1g-dev libpq-dev libxml2-dev
+apt-get install libjpeg8-dev zlib1g-dev libfreetype6-dev libpq-dev libxml2-dev
 apt-get install sendmail
 pip install virtualenv
 ```
