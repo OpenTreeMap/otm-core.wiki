@@ -18,7 +18,7 @@ Some long-desired features are cross-platform logins and social media sharing of
 
 **Front-end Design and Templates**
 
-Another place to start, if you'd prefer some Javascript and HTML/CSS front-end development (and learning the Django templating language, Grunt, or the Carto language for the otm2-tiler in the process) would be around simplifying, documenting/commenting, and sprucing up the default template. If you complete the install instructions, you'll probably notice the default way OpenTreeMap looks out of the box is spartan - we don't have a splash screen, the only color scheme is green and orange, etc. It's also spread across many Javascript and HTML files, which can be difficult to read through and understand what file does what where on which page. It would be great if we could simplify all of that, or document it well so it's easier for people to design new derivative templates, etc.
+Another place to start, if you'd prefer some Javascript and HTML/CSS front-end development (and learning the Django templating language, Grunt, or the Carto language for the otm-tiler in the process) would be around simplifying, documenting/commenting, and sprucing up the default template. If you complete the install instructions, you'll probably notice the default way OpenTreeMap looks out of the box is spartan - we don't have a splash screen, the only color scheme is green and orange, etc. It's also spread across many Javascript and HTML files, which can be difficult to read through and understand what file does what where on which page. It would be great if we could simplify all of that, or document it well so it's easier for people to design new derivative templates, etc.
 
 **Optimizing Data Management Python scripts**
 

@@ -1,8 +1,8 @@
-If your intention is to set up OTM2 for development and contributing to the open source project, instead of using this guide, we recommend you use the [otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant) instead of following these steps. That will get you a "dev env" much more quickly!
+If your intention is to set up OpenTreeMap for development and contributing to the open source project, instead of using this guide, we recommend you use the [otm-vagrant project](https://github.com/OpenTreeMap/otm-vagrant) instead of following these steps. That will get you a "dev env" much more quickly!
 
-This guide assumes use of 64-bit Ubuntu 12.04. **IMPORTANT:** OpenTreeMap2 will ONLY work on 64-bit Ubuntu. Do not attempt with 32-bit.
+This guide assumes use of 64-bit Ubuntu 12.04. **IMPORTANT:** OpenTreeMap will ONLY work on 64-bit Ubuntu. Do not attempt with 32-bit.
 
-There are several config files, upstart scripts, and other small files that you'll need to copy/get from the [otm2-vagrant project's "scripts" directory](https://github.com/OpenTreeMap/otm2-vagrant/tree/master/configs). We'll link to them here when you need them.
+There are several config files, upstart scripts, and other small files that you'll need to copy/get from the [otm-vagrant project's "scripts" directory](https://github.com/OpenTreeMap/otm-vagrant/tree/master/configs). We'll link to them here when you need them.
 
 # Table of Contents
 
@@ -10,7 +10,7 @@ There are several config files, upstart scripts, and other small files that you'
 2. [Postgres and PostGIS](#step-2-install-the-postgresql-database-and-postgis)
 3. [Django and the OTM2 Django apps](#step-3-install-django-and-the-otm2-django-apps)
 4. [Ecobenefits project](#step-4-install-the-ecobenefits-project)
-5. [otm2-tiler](#step-5-install-the-otm2-tiler)
+5. [otm-tiler](#step-5-install-the-otm-tiler)
 6. [nginx HTTP server](#step-6-install-and-configure-the-nginx-http-server)
 7. [Upstart scripts](#step-7-add-upstart-scripts-in-init)
 8. [Start up services](#step-8-all-systems-go)
@@ -27,7 +27,7 @@ apt-get update
 apt-get install python-setuptools python-software-properties git
 ```
 
-We'll add some PPA repositories that will let us get Node.js and GIS components without building them from source, as well as some for mapnik (required by the otm2-tiler). Then run apt-get update again.
+We'll add some PPA repositories that will let us get Node.js and GIS components without building them from source, as well as some for mapnik (required by the otm-tiler). Then run apt-get update again.
 
 ```Shell
 add-apt-repository ppa:mapnik/boost
@@ -38,7 +38,7 @@ add-apt-repository ppa:ubuntugis/ppa
 apt-get update
 ```
 
-Next, let's get node.js and Redis, both required by the [otm2-tiler](https://github.com/OpenTreeMap/otm2-tiler).
+Next, let's get node.js and Redis, both required by the [otm-tiler](https://github.com/OpenTreeMap/otm-tiler).
 
 ```Shell
 apt-get install nodejs redis-server
@@ -91,7 +91,7 @@ su postgres
 psql
 ```
 
-The following commands should be done in the psql prompt. If you want all the config files from the [otm2-vagrant](https://github.com/OpenTreeMap/otm2-vagrant) project to "just work" without any editing, use "otm" as your database name, "otm" as your database user, and "password" as your database user's password. However, don't use these values in a production environment!
+The following commands should be done in the psql prompt. If you want all the config files from the [otm-vagrant](https://github.com/OpenTreeMap/otm-vagrant) project to "just work" without any editing, use "otm" as your database name, "otm" as your database user, and "password" as your database user's password. However, don't use these values in a production environment!
 
 ```SQL
 CREATE USER pick_an_otm_username SUPERUSER PASSWORD ‘pick_a_password’; --Use superuser for django tests to work, but don’t use this if you're not building a development environment. Otherwise, use “ENCRYPTED” in place of "SUPERUSER".
@@ -110,12 +110,12 @@ exit
 
 # Step 3: Install Django and the OTM2 Django apps
 
-Now we'll clone the OTM2 repo, make a [virtualenv](http://virtualenv.readthedocs.org/en/latest/) for it, activate the environment for the duration of this install process, and install the requirements (for production, development, and test) in that environment.
+Now we'll clone the otm-core repo, make a [virtualenv](http://virtualenv.readthedocs.org/en/latest/) for it, activate the environment for the duration of this install process, and install the requirements (for production, development, and test) in that environment.
 
 ```Shell
 mkdir /usr/local/otm
 cd /usr/local/otm
-git clone https://github.com/OpenTreeMap/OTM2.git
+git clone https://github.com/OpenTreeMap/otm-core.git
 mv OTM2 app
 virtualenv env
 source env/bin/activate
@@ -126,11 +126,11 @@ pip install -r test-requirements.txt
 pip install -r dev-requirements.txt
 ```
 
-We'll need to create/add and edit a ``/usr/local/otm/app/opentreemap/opentreemap/settings/local_settings.py`` file like the [default in the otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/usr/local/otm/app/opentreemap/opentreemap/settings/local_settings.py).
+We'll need to create/add and edit a ``/usr/local/otm/app/opentreemap/opentreemap/settings/local_settings.py`` file like the [default in the otm-vagrant project](https://github.com/OpenTreeMap/otm-vagrant/blob/master/configs/usr/local/otm/app/opentreemap/opentreemap/settings/local_settings.py).
 
 ```Shell
 cd /usr/local/otm/app/opentreemap/opentreemap/settings
-wget https://raw.githubusercontent.com/OpenTreeMap/otm2-vagrant/master/configs/usr/local/otm/app/opentreemap/opentreemap/settings/local_settings.py
+wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/usr/local/otm/app/opentreemap/opentreemap/settings/local_settings.py
 ```
 
 If you chose the same database info (database name, user, password) as we did above, you won't need to edit the downloaded file. If not, edit ```local_settings.py``` accordingly.
@@ -172,7 +172,7 @@ python manage.py collectstatic
 
 # Step 4: Install the ecobenefits project
 
-The [ecobenefits repo](https://github.com/OpenTreeMap/ecobenefits) is written in the [Go language](http://golang.org/), so we'll need to install Go as well. The ecobenefits service is what OTM2 uses to calculate the ecosystem benefits of trees.
+The [ecobenefits repo](https://github.com/OpenTreeMap/otm-ecoservice) is written in the [Go language](http://golang.org/), so we'll need to install Go as well. The ecobenefits service is what OTM2 uses to calculate the ecosystem benefits of trees.
 
 ```Shell
 apt-get install libgeos-dev #should already be installed, but just check
@@ -183,14 +183,14 @@ export PATH="$PATH:/usr/local/go/bin"
 export GOPATH="/usr/local/ecoservice"
 mkdir ecoservice
 cd /usr/local/ecoservice
-go get -v github.com/OpenTreeMap/ecobenefits # -v flag for verbose optional
-go build github.com/OpenTreeMap/ecobenefits
+go get -v github.com/OpenTreeMap/otm-ecoservice # -v flag for verbose optional
+go build github.com/OpenTreeMap/otm-ecoservice
 ```
 
-Create/add a /usr/local/ecoservice/config.gcfg file like the [default in the otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/usr/local/ecoservice/config.gcfg). If you used different ones, you'll need to edit the file and update your values for database user, name, and password:
+Create/add a /usr/local/ecoservice/config.gcfg file like the [default in the otm-vagrant project](https://github.com/OpenTreeMap/otm-vagrant/blob/master/configs/usr/local/ecoservice/config.gcfg). If you used different ones, you'll need to edit the file and update your values for database user, name, and password:
 
 ```Shell
-wget https://raw.githubusercontent.com/OpenTreeMap/otm2-vagrant/master/configs/usr/local/ecoservice/config.gcfg
+wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/usr/local/ecoservice/config.gcfg
 ```
 
 ## Get the data
@@ -199,18 +199,18 @@ The ecobenefits repo has a "data" folder with the data the ecobenefits service n
 
 ```Shell
 cd /usr/local
-git clone https://github.com/OpenTreeMap/ecobenefits.git
+git clone https://github.com/OpenTreeMap/otm-ecoservice.git
 cp -r ecobenefits/data ecoservice/data/
 ```
 
-# Step 5: Install the otm2-tiler
+# Step 5: Install the otm-tiler
 
-First, we'll need to clone the otm2-tiler repository. But we'll move it to a simpler folder name:
+First, we'll need to clone the otm-tiler repository. But we'll move it to a simpler folder name:
 
 ```Shell
 cd /usr/local
-git clone https://github.com/OpenTreeMap/otm2-tiler.git
-mv otm2-tiler/ tiler
+git clone https://github.com/OpenTreeMap/otm-tiler.git
+mv otm-tiler/ tiler
 ```
 
 Now, we need to install a few dependencies, and then run "npm install" to install the tiler:
@@ -221,10 +221,10 @@ cd /usr/local/tiler
 npm install
 ```
 
-Finally, as described in the [otm2-tiler readme](https://github.com/OpenTreeMap/OTM2-tiler/blob/master/README.md), we'll need a ```settings.json``` file in the ```/usr/local/tiler``` directory. This can be from the otm2-vagrant project - just make sure the values reflect those for your own Postgres database: Also, the tiler relies on the database name coming from the url string encoded in  treemap.js. Search for "/database/otm" and replace with "/database/your_database_name". 
+Finally, as described in the [otm-tiler readme](https://github.com/OpenTreeMap/otm-tiler/blob/master/README.md), we'll need a ```settings.json``` file in the ```/usr/local/tiler``` directory. This can be from the otm-vagrant project - just make sure the values reflect those for your own Postgres database: Also, the tiler relies on the database name coming from the url string encoded in  treemap.js. Search for "/database/otm" and replace with "/database/your_database_name". 
 
 ```Shell
-wget https://raw.githubusercontent.com/OpenTreeMap/otm2-vagrant/master/configs/usr/local/tiler/settings.json
+wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/usr/local/tiler/settings.json
 ```
 
 # Step 6: Install and configure the nginx HTTP server
@@ -233,7 +233,7 @@ wget https://raw.githubusercontent.com/OpenTreeMap/otm2-vagrant/master/configs/u
 apt-get install nginx
 ```
 
-We'll need to create/add an /etc/nginx/sites-available/otm.conf file like the [default in the otm2-vagrant project](https://github.com/OpenTreeMap/otm2-vagrant/blob/master/configs/etc/nginx/sites-available/otm.conf). It should define a server for the OTM app and some other details like the below:
+We'll need to create/add an /etc/nginx/sites-available/otm.conf file like the [default in the otm-vagrant project](https://github.com/OpenTreeMap/otm-vagrant/blob/master/configs/etc/nginx/sites-available/otm.conf). It should define a server for the OTM app and some other details like the below:
 
 ```Nginx
 include includes/upstreams/*;
@@ -247,11 +247,11 @@ server {
 }
 ```
 
-You can use the one from otm2-vagrant directly too...
+You can use the one from otm-vagrant directly too...
 
 ```Shell
 cd /etc/nginx/sites-available
-wget https://raw.githubusercontent.com/OpenTreeMap/otm2-vagrant/master/configs/etc/nginx/sites-available/otm.conf
+wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/etc/nginx/sites-available/otm.conf
 ```
 
 Once we've added the file in the sites-available directory, we need to symlink it to the sites-enabled directory to enable it to be served by nginx:
@@ -274,30 +274,30 @@ chown www-data:www-data /etc/nginx/includes/upstreams
 chown www-data:www-data /etc/nginx/includes/locations
 ```
 
-And add the relevant files from the otm2-vagrant project:
+And add the relevant files from the otm-vagrant project:
 
 ```Shell
 cd /etc/nginx/includes/locations
-wget https://raw.githubusercontent.com/OpenTreeMap/otm2-vagrant/master/configs/etc/nginx/includes/locations/app
-wget https://raw.githubusercontent.com/OpenTreeMap/otm2-vagrant/master/configs/etc/nginx/includes/locations/tiler
+wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/etc/nginx/includes/locations/app
+wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/etc/nginx/includes/locations/tiler
 
 cd ../upstreams
-wget https://raw.githubusercontent.com/OpenTreeMap/otm2-vagrant/master/configs/etc/nginx/includes/upstreams/app
-wget https://raw.githubusercontent.com/OpenTreeMap/otm2-vagrant/master/configs/etc/nginx/includes/upstreams/tiler
+wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/etc/nginx/includes/upstreams/app
+wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/etc/nginx/includes/upstreams/tiler
 ```
 
 # Step 7: Add upstart scripts in /init
 
-We'll need to add [upstart](http://upstart.ubuntu.com/index.html) scripts for ecobenefits service, the [Gunicorn](http://gunicorn.org/) app server, the [celery](http://www.celeryproject.org/) daemon, and the otm2-tiler.
+We'll need to add [upstart](http://upstart.ubuntu.com/index.html) scripts for ecobenefits service, the [Gunicorn](http://gunicorn.org/) app server, the [celery](http://www.celeryproject.org/) daemon, and the otm-tiler.
 
-If you've been following this guide, you can grab these right from otm2-vagrant without editing them. If you've used different directories for any of the above services, be mindful of that and edit these files appropriately:
+If you've been following this guide, you can grab these right from otm-vagrant without editing them. If you've used different directories for any of the above services, be mindful of that and edit these files appropriately:
 
 ```Shell
 cd /etc/init
-wget https://raw.githubusercontent.com/OpenTreeMap/otm2-vagrant/master/configs/etc/init/celeryd.conf
-wget https://raw.githubusercontent.com/OpenTreeMap/otm2-vagrant/master/configs/etc/init/ecoservice.conf
-wget https://raw.githubusercontent.com/OpenTreeMap/otm2-vagrant/master/configs/etc/init/otm-unicorn.conf
-wget https://raw.githubusercontent.com/OpenTreeMap/otm2-vagrant/master/configs/etc/init/tiler.conf
+wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/etc/init/celeryd.conf
+wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/etc/init/ecoservice.conf
+wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/etc/init/otm-unicorn.conf
+wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/etc/init/tiler.conf
 ```
 
 It shouldn't be necessary, but you may want upstart to reload these scripts if for some reason the changes don't take immediately:

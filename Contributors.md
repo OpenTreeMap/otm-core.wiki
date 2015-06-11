@@ -1,4 +1,4 @@
-The following groups and individuals generously contributed code, design work, data, feedback, or other information to improve OpenTreeMap. In this context, by "OpenTreeMap" we mean any of the OpenTreeMap code repositories and projects, *not* just the OTM2 repository.
+The following groups and individuals generously contributed code, design work, data, feedback, or other information to improve OpenTreeMap. In this context, by "OpenTreeMap" we mean any of the OpenTreeMap code repositories and projects, *not* just the otm-core repository.
 
 # Organizations 
 
