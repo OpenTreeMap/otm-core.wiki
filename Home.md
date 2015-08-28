@@ -1,6 +1,6 @@
 OpenTreeMap is open source software for collaborative, geography-enabled urban tree inventory. OpenTreeMap provides an easy-to-use public inventorying platform that enables individuals, organizations, and governments to collaboratively contribute to an interactive and dynamic map of a community’s tree population.  OpenTreeMap is a project of [Azavea](http://www.azavea.com) and [Urban Ecos](http://urban-ecos.com).
 
-OpenTreeMap is released under the terms of the GNU General Public License version 3 as published by the Free Software Foundation. See http://www.gnu.org/licenses/ for more info. 
+OpenTreeMap is released under the terms of the GNU Affero General Public License version 3 as published by the Free Software Foundation. See http://www.gnu.org/licenses/ for more info. 
 
 This and other related repositories contain the code for "OTM2", the newest, next-generation version of the OpenTreeMap software. For archival purposes, the code for "OTM1", the previous version of the software (also known as OTM v1.0 through v1.3) is still available in a [separate repository](http://github.com/OpenTreeMap/otm-legacy). If you're just getting started, we highly recommend using the OTM2 code - it has been re-engineered from the ground up and the target for all current and future development.
 
