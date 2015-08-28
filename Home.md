@@ -43,8 +43,8 @@ Want to contribute? Check out our [[How to Get Involved]] page to get some ideas
 * [opentreemap-user](http://groups.google.com/group/opentreemap-user?hl=en) - For general help   
 * [opentreemap-announce](http://groups.google.com/group/opentreemap-announce?hl=en) - For project announcements   
 
-### IRC
-Chat about OpenTreeMap on **#opentreemap** on [freenode](http://freenode.net/)  
+### Chat
+Chat about OpenTreeMap on [Gitter](https://gitter.im/OpenTreeMap)  
 
 ### Other Information
 
