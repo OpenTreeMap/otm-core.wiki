@@ -1,3 +1,5 @@
+## This guide is out of date. Until it has been revised with the updated installation steps, please reference [otm-vagrant](https://github.com/OpenTreeMap/otm-vagrant).
+
 If your intention is to set up OpenTreeMap for development and contributing to the open source project, instead of using this guide, we recommend you use the [otm-vagrant project](https://github.com/OpenTreeMap/otm-vagrant) instead of following these steps. That will get you a "dev env" much more quickly!
 
 This guide assumes use of 64-bit Ubuntu 12.04. **IMPORTANT:** OpenTreeMap will ONLY work on 64-bit Ubuntu. Do not attempt with 32-bit.
