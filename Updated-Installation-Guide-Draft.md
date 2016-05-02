@@ -1,26 +1,28 @@
-If your intention is to set up OpenTreeMap for development and contributing to the open source project we recommend you use the [otm-vnagrant project](https://github.com/OpenTreeMap/otm-vagrant) instead of following these steps. That will get you a development environment much more quickly.
+If your intention is to set up OpenTreeMap for development and contribute to the open source project,
+we recommend you use the [otm-vagrant project](https://github.com/OpenTreeMap/otm-vagrant) 
+instead of following these steps. That will get you a development environment much more quickly.
 
 However, if your intent is to set up a "production" OpenTreeMap server, read on.
 
-This guide assumes use of 64-bit Ubuntu 14.04. **IMPORTANT:** OpenTreeMap will ONLY work on 64-bit Ubuntu. Do not attempt with 32-bit.
-
-There are several config files, upstart scripts, and other small files that you'll need to copy/get from the [otm-vagrant project's "scripts" directory](https://github.com/OpenTreeMap/otm-vagrant/tree/master/configs). We'll link to them here when you need them.
+This guide assumes use of 64-bit Ubuntu 14.04. Do not attempt with 32-bit.
 
 # Table of Contents
 
-1. [Install Basics](#step-1-install-basics)
+1. [Install basics](#step-1-install-basics)
 2. [Postgres and PostGIS](#step-2-install-the-postgresql-database-and-postgis)
-3. [Django and the OTM Django apps](#step-3-install-django-and-the-otm2-django-apps)
-4. [Ecobenefits project](#step-4-install-the-ecobenefits-project)
-5. [otm-tiler](#step-5-install-the-otm-tiler)
+3. [Django and the OTM Django apps](#step-3-install-django-and-the-otm-django-apps)
+4. [OTM ecoservice](#step-4-install-the-otm-ecoservice)
+5. [OTM tiler](#step-5-install-the-otm-tiler)
 6. [nginx HTTP server](#step-6-install-and-configure-the-nginx-http-server)
 7. [Upstart scripts](#step-7-add-upstart-scripts-in-init)
-8. [Start up services](#step-8-all-systems-go)
-9. [Create OTM User account](#step-9-create-an-opentreemap-account)
+8. [Start services](#step-8-all-systems-go)
+9. [Create OTM user account](#step-9-create-an-opentreemap-account)
 10. [Create treemap instance](#step-10-create-a-treemap-instance)
-11. [Visit your map!](#step-11-visit-your-map)
+11. [Visit your map](#step-11-visit-your-map)
+12. [Add a test tree](#step-12-add-a-test-tree)
+12. [Troubleshooting](#troubleshooting)
 
-# Step 1: Install basics.
+# Step 1: Install basics
 
 The vast majority of commands in this guide require superuser permissions. If you're comfortable, go ahead and `sudo su` to change to the root user to save yourself some repetitive sudo'ing.
 
@@ -29,30 +31,29 @@ apt-get update
 apt-get install python-setuptools python-software-properties git
 ```
 
-We'll add a PPA repository that will let us get Node.js without building it from source. Then run apt-get update again.
+We'll add a PPA repository that will let us get Node.js without building it from source, then run `apt-get update` again.
 
 ```Shell
 add-apt-repository ppa:chris-lea/node.js
 apt-get update
 ```
 
-Next, let's get node.js and Redis, both required by the [otm-tiler](https://github.com/OpenTreeMap/otm-tiler).
+Next, let's get Node.js and Redis, both required by the [otm-tiler](https://github.com/OpenTreeMap/otm-tiler).
 
 ```Shell
 apt-get install nodejs redis-server
 ```
 
-Finally, let's get the GIS modules required by GeoDjango and PostGIS, pip (for dependencies of the OTM Django app), sendmail (a mailserver, needed by OTM), and dependencies of pillow (a python image handling library).
+Finally, let's get the GIS modules required by GeoDjango and PostGIS, `pip` (for dependencies of the OTM Django app), `sendmail` (a mailserver, needed by OTM), and dependencies of `pillow` (a python image handling library).
 
 ```Shell
 apt-get install gettext libproj-dev libgdal1-dev build-essential python-pip python-dev
 apt-get install sendmail
 apt-get install libfreetype6-dev
 ```
-xxx sendmail prints various instructions. should they be followed?
 
 **Optional: For running tests**
-If you're setting up a development environment for OTM, you'll want xvfb and firefox to be able to run the test suites:
+If you're setting up a development environment for OTM, you'll want `xvfb` and `firefox` to be able to run the UI test suite:
 
 ```Shell
 apt-get install xvfb firefox
@@ -68,9 +69,9 @@ apt-get install postgresql postgresql-server-dev-9.3 postgresql-contrib postgres
 
 Now we need to start Postgres and create a user, database, and extensions for OTM to use.
 
-If you want all the config files from the [otm-vagrant](https://github.com/OpenTreeMap/otm-vagrant) project to "just work" without any editing, use `otm` as your database name, `otm` as your database user, and `otm` as your database user's password. However, don't use these values in a production environment!
+If you want to use config files from the [otm-vagrant](https://github.com/OpenTreeMap/otm-vagrant) project without any editing, use `otm` as your database name, `otm` as your database user, and `otm` as your database user's password. However, don't use these values in a production environment!
 
-If building a development environment, use "SUPERUSER" in place of "ENCRYPTED" in the "CREATE USER" command so the django tests will work. (Also note that Django tests would fail if the PostGIS extension were created in the template1 database, so we create it in the OTM database.)
+Note: if building a development environment, use `SUPERUSER` in place of `ENCRYPTED` in the `CREATE USER` command below so the django tests will work. (Also note that Django tests would fail if the PostGIS extension were created in the template1 database, so we create it in the OTM database.)
 
 ```Shell
 service postgresql start
@@ -83,7 +84,7 @@ sudo -u postgres psql pick_an_otm_db_name -c "CREATE EXTENSION IF NOT EXISTS pos
 
 # Step 3: Install Django and the OTM Django apps
 
-Now we'll clone the otm-core repo (containing the OTM Django apps) and install its Python requirements.
+Now we'll clone the `otm-core` repo (containing the OTM Django apps) and install its Python requirements.
 
 ```Shell
 mkdir /usr/local/otm
@@ -94,13 +95,13 @@ mv otm-core app
 cd /usr/local/otm/app
 pip install -r requirements.txt
 ```
-If you are building a development server, also install the development and test requirements:
+If you're building a development server, also install the development and test requirements:
 ```Shell
 pip install -r dev-requirements.txt
 pip install -r test-requirements.txt
 ```
 
-We'll need to create/add and edit a `local_settings.py` file like the [default in the otm-vagrant project](https://github.com/OpenTreeMap/otm-vagrant/blob/master/configs/usr/local/otm/app/opentreemap/opentreemap/settings/local_settings.py).
+We'll need to create and edit a `local_settings.py` file like the [default in the otm-vagrant project](https://github.com/OpenTreeMap/otm-vagrant/blob/master/configs/usr/local/otm/app/opentreemap/opentreemap/settings/local_settings.py).
 
 ```Shell
 cd /usr/local/otm/app/opentreemap/opentreemap/settings
@@ -128,14 +129,14 @@ npm install -g grunt-cli@0.1.9
 ```
 
 Now we set up folders for our static CSS and Javascript assets (note that these folders are referenced in `local_settings.py`) and
-bundle them using grunt.
+bundle them using `grunt`.
 
 ```Shell
 mkdir -p /usr/local/otm/static
 mkdir -p /usr/local/otm/media
 grunt
 ```
-If you are building a development environment, also run
+If you're building a development environment, also run
 ```
 grunt --dev
 ```
@@ -150,27 +151,27 @@ python manage.py migrate
 python manage.py create_system_user
 ```
 
-# Step 4: Install the ecobenefits project
+# Step 4: Install the OTM ecoservice
 
 OTM uses the ecoservice to calculate the ecosystem benefits of trees.
-The [ecoservice repo](https://github.com/OpenTreeMap/otm-ecoservice) is written in the [Go language](http://golang.org/), so we'll need to install Go as well. 
+The [ecoservice repo](https://github.com/OpenTreeMap/otm-ecoservice) is written in the [Go language](http://golang.org/), so we'll need to install Go and its build tool `godep` (which requires `mercurial`) as well.
 
 ```Shell
 cd /usr/local
 wget "https://go.googlecode.com/files/go1.2.linux-amd64.tar.gz" -O go.tar.gz
 tar -C /usr/local -xzf go.tar.gz
 export PATH="$PATH:/usr/local/go/bin"
-```
 
-Now clone the ecoservice repo and build the ecoservice.
-
-```Shell
 apt-get install libgeos-dev mercurial
 export GOPATH="/tmp/.gopath"
 mkdir $GOPATH || true
 go get github.com/tools/godep
 sudo ln -sf $GOPATH/bin/godep /usr/local/bin/godep
+```
 
+Now clone the `otm-ecoservice` repo and build the ecoservice.
+
+```Shell
 git clone https://github.com/OpenTreeMap/otm-ecoservice.git
 mv otm-ecoservice ecoservice
 cd ecoservice
@@ -178,12 +179,9 @@ export GOPATH="/usr/local/ecoservice"
 make build
 ```
 
-xxx Set up environment variables if anything differs from defaults in
-https://github.com/OpenTreeMap/otm-ecoservice/blob/9e32b83052e368c02f759b1273cf5b41ffe188c6/ecorest/config/main.go#L26p
+# Step 5: Install the OTM tiler
 
-# Step 5: Install the otm-tiler
-
-The OTM tiler creates PNG tiles showing the locations of trees. Clone the otm-tiler repository and move it to a simpler folder name:
+The OTM tiler creates PNG tiles for the map page, showing the locations of trees. Clone the `otm-tiler` repository and move it to a simpler folder name:
 
 ```Shell
 cd /usr/local
@@ -191,7 +189,7 @@ git clone https://github.com/OpenTreeMap/otm-tiler.git
 mv otm-tiler tiler
 ```
 
-Now, we need to install a few dependencies, and then run "npm install" to install the tiler:
+Now we need to install a few dependencies, and then run `npm install` to install the tiler:
 
 ```Shell
 apt-get install libsigc++-2.0-dev libmapnik-dev mapnik-utils
@@ -199,19 +197,13 @@ cd /usr/local/tiler
 npm install
 ```
 
-xxx Set up environment variables if anything differs from defaults in
-[otm-tiler readme](https://github.com/OpenTreeMap/otm-tiler/blob/master/README.md)
-
-Also, the tiler relies on the database name coming from the url string encoded in  treemap.js. Search for "/database/otm" and replace with "/database/your_database_name". 
-
-
 # Step 6: Install and configure the nginx HTTP server
 
 ```Shell
 apt-get install nginx
 ```
 
-We'll need to create/add an /etc/nginx/sites-available/otm.conf file like the [default in the otm-vagrant project](https://github.com/OpenTreeMap/otm-vagrant/blob/master/configs/etc/nginx/sites-available/otm.conf). It should define a server for the OTM app and some other details like the below:
+We'll need to create an `/etc/nginx/sites-available/otm.conf` file like the [default in the otm-vagrant project](https://github.com/OpenTreeMap/otm-vagrant/blob/master/configs/etc/nginx/sites-available/otm.conf). It should define a server for the OTM app and some other details like the below:
 
 ```Nginx
 include includes/upstreams/*;
@@ -225,14 +217,14 @@ server {
 }
 ```
 
-You can use the one from otm-vagrant directly too...
+You can use the one from `otm-vagrant` directly too...
 
 ```Shell
 cd /etc/nginx/sites-available
 wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/etc/nginx/sites-available/otm.conf
 ```
 
-Once we've added the file in the sites-available directory, we need to symlink it to the sites-enabled directory to enable it to be served by nginx:
+Once we've added the file in the `sites-available` directory, we need to symlink it to the `sites-enabled` directory to enable it to be served by nginx:
 
 ```Shell
 cd /etc/nginx
@@ -252,7 +244,7 @@ chown www-data:www-data /etc/nginx/includes/upstreams
 chown www-data:www-data /etc/nginx/includes/locations
 ```
 
-And add the relevant files from the otm-vagrant project:
+And add the relevant files from the `otm-vagrant` project:
 
 ```Shell
 cd /etc/nginx/includes/locations
@@ -266,19 +258,23 @@ wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/et
 
 # Step 7: Add upstart scripts in /init
 
-We'll need to add [upstart](http://upstart.ubuntu.com/index.html) scripts for ecobenefits service, the [Gunicorn](http://gunicorn.org/) app server, the [celery](http://www.celeryproject.org/) daemon, and the otm-tiler.
+We'll need to add [upstart](http://upstart.ubuntu.com/index.html) scripts for the [Gunicorn](http://gunicorn.org/) app server, the [celery](http://www.celeryproject.org/) daemon, the OTM tiler, and the OTM ecoservice.
 
-If you've been following this guide, you can grab these right from otm-vagrant without editing them. If you've used different directories for any of the above services, be mindful of that and edit these files appropriately:
+If you've been following this guide you can use the `otm-vagrant` scripts below without editing them. However, if 
+any configuration parameters differ from the environment variable defaults listed for the 
+[ecoservice](https://github.com/OpenTreeMap/otm-ecoservice/blob/master/README.md) or 
+[tiler](https://github.com/OpenTreeMap/otm-tiler/blob/master/README.md),
+be sure to edit the scripts to set appropriately-modified environment variables.
 
 ```Shell
 cd /etc/init
-wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/etc/init/celeryd.conf
-wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/etc/init/ecoservice.conf
 wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/etc/init/otm-unicorn.conf
+wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/etc/init/celeryd.conf
 wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/etc/init/tiler.conf
+wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/etc/init/ecoservice.conf
 ```
 
-It shouldn't be necessary, but you may want upstart to reload these scripts if for some reason the changes don't take immediately:
+It shouldn't be necessary, but you may want `upstart` to reload these scripts if for some reason the changes don't take immediately:
 
 ```Shell
 initctl reload-configuration
@@ -286,7 +282,7 @@ initctl reload-configuration
 
 # Step 8: All systems go!
 
-Let's start all 4 services we just set up!
+Let's start all four services we just set up!
 
 ```Shell
 service otm-unicorn restart
@@ -297,13 +293,13 @@ service nginx restart
 
 # Step 9: Create an OpenTreeMap account
 
-With any luck, things should be humming along now. Visit your OTM server in a browser, by visiting http://localhost from your server (if it has a GUI environment) or http://<server-name>:7070. You should see the OpenTreeMap skeleton page.
+With any luck, things should be humming along now. Visit your OTM server in a browser, by visiting `http://localhost` from your server (if it has a GUI environment) or `http://<server-name>:7070`. You should see the OpenTreeMap skeleton page.
 
 In the top right corner, there's a button to "sign up".
 
 [[images/sign_up_button.png]]
 
-Click it and fill out the form to create an account. Take note of your username, and enter a valid email so you can use the activation link that will be sent out (via sendmail):
+Click it and fill out the form to create an account. Take note of your username, and enter a valid email so you can use the activation link that will be sent out (via `sendmail`):
 
 [[images/sign_up_form.png]]
 
@@ -328,7 +324,7 @@ Logging in to the OTM page you loaded in step 9 should display the "My Account" 
 
 [[images/treemap_example.png]]
 
-# Step 12: Add a tree and test the tiler and ecoservice
+# Step 12: Add a test tree
 
 Click the map's "+" button 7 times to zoom in to the center of your map. Click the "Add a Tree" button and follow the prompts to choose location, species, and diameter. After clicking "Done" in the final step you should see a green dot at the location you chose, verifying that the OTM tiler is working correctly. In addition you should see ecobenefits displayed in the right sidebar, verifying that the OTM ecoservice is working.
 
