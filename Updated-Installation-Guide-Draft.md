@@ -264,7 +264,7 @@ If you've been following this guide you can use the `otm-vagrant` scripts below 
 any configuration parameters differ from the environment variable defaults listed for the 
 [ecoservice](https://github.com/OpenTreeMap/otm-ecoservice/blob/master/README.md) or 
 [tiler](https://github.com/OpenTreeMap/otm-tiler/blob/master/README.md),
-be sure to edit the scripts to set appropriately-modified environment variables.
+be sure to edit the scripts to [set environment variables](http://upstart.ubuntu.com/cookbook/#env) with appropriate values.
 
 ```Shell
 cd /etc/init
@@ -293,7 +293,7 @@ service nginx restart
 
 # Step 9: Create an OpenTreeMap account
 
-With any luck, things should be humming along now. Visit your OTM server in a browser, by visiting `http://localhost` from your server (if it has a GUI environment) or `http://<server-name>:7070`. You should see the OpenTreeMap skeleton page.
+With any luck, things should be humming along now. Visit your OTM server in a browser, by visiting `http://localhost` from your server (if it has a GUI environment) or `http://<server-name>`. You should see the OpenTreeMap skeleton page.
 
 In the top right corner, there's a button to "sign up".
 
@@ -326,7 +326,7 @@ Logging in to the OTM page you loaded in step 9 should display the "My Account" 
 
 # Step 12: Add a test tree
 
-Click the map's "+" button 7 times to zoom in to the center of your map. Click the "Add a Tree" button and follow the prompts to choose location, species, and diameter. After clicking "Done" in the final step you should see a green dot at the location you chose, verifying that the OTM tiler is working correctly. In addition you should see ecobenefits displayed in the right sidebar, verifying that the OTM ecoservice is working.
+Click the map's "+" button 7 times to zoom in to the center of your map. Click the "Add a Tree" button and follow the prompts to choose location, species, and diameter. After clicking "Done" in the final step you should see a green dot at the location you chose, verifying that the OTM tiler is working correctly. In addition, if your map is in the continental United States you should see ecobenefits displayed in the right sidebar, verifying that the OTM ecoservice is working.
 
 Congrats!
 
