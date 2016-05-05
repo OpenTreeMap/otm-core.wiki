@@ -332,13 +332,14 @@ Click it and fill out the form to create an account. Take note of your username,
 
 [[images/sign_up_form.png]]
 
-If you don't receive an activation email, try sending yourseslf a test email:
+If you don't receive an activation email, try sending yourself a test email:
 
 ```shell
 echo "Subject: test" | /usr/lib/sendmail -v youremail@yourdomain.com
 ```
-If that fails, the problem is with `sendmail` and not with OTM. Study the output and work to resolve the problem.
-If that succeeds, double-check the email settings in `local_settings.py` and make sure you've restarted the `otm-unicorn` service.
+If you don't receive the test email, the problem is with `sendmail` and not with OTM. Study the output and work to resolve the problem.
+
+If you do receive the test email but get no email when signing up a new user, double-check the email settings in `local_settings.py` and make sure you've restarted the `otm-unicorn` service.
 
 # Step 10: Create a treemap instance
 
