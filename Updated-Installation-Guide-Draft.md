@@ -101,22 +101,51 @@ pip install -r dev-requirements.txt
 pip install -r test-requirements.txt
 ```
 
-We'll need to create and edit a `local_settings.py` file like the [default in the otm-vagrant project](https://github.com/OpenTreeMap/otm-vagrant/blob/master/configs/usr/local/otm/app/opentreemap/opentreemap/settings/local_settings.py).
+We'll need to create a `local_settings.py` file:
 
 ```Shell
-cd /usr/local/otm/app/opentreemap/opentreemap/settings
-wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/usr/local/otm/app/opentreemap/opentreemap/settings/local_settings.py
+touch /usr/local/otm/app/opentreemap/opentreemap/settings/local_settings.py
 ```
 
-Edit the `local_settings.py` file you just fetched to configure basic email support:
+Edit `local_settings.py` to contain the following:
 
 ```python
+STATIC_ROOT = '/usr/local/otm/static'
+MEDIA_ROOT = '/usr/local/otm/media'
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.contrib.gis.db.backends.postgis',
+        'NAME': 'otm'  # substitute your database name
+        'USER': 'otm'  # substitute your database username
+        'PASSWORD': 'otm'  # substitute your database password
+        'HOST': 'localhost',
+        'PORT': '5432'
+    }
+}
+
+BROKER_URL = 'redis://localhost:6379/'
+CELERY_RESULT_BACKEND = 'redis://localhost:6379/'
+
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'localhost'
 EMAIL_PORT = 25
 ```
 
-If your database name, user, or password is something other than `otm`, update `local_settings.py` accordingly.
+For a production environment please see the discussion of 
+[`ALLOWED_HOSTS`](https://docs.djangoproject.com/en/1.9/ref/settings/#allowed-hosts), and include:
+
+```python
+DEBUG = False
+ALLOWED_HOSTS = ['.example.com', 'localhost']  # substitute your domain name
+```
+
+But for a development environment, include instead:
+
+```python
+DEBUG = True
+EXTRA_UNMANAGED_APPS = ('django_extensions',)
+```
 
 ## Client side assets
 
@@ -229,7 +258,7 @@ Once we've added the file in the `sites-available` directory, we need to symlink
 ```Shell
 cd /etc/nginx
 rm sites-enabled/default
-ln -s /etc/nginx/sites-available/otm.conf /etc/nginx/sites-enabled/otm.conf #must provide the full paths here for symlinking to work right
+ln -s /etc/nginx/sites-available/otm.conf /etc/nginx/sites-enabled/otm.conf
 ```
 
 ## Location and Upstream definitions
