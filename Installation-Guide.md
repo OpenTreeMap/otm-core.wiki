@@ -116,9 +116,9 @@ MEDIA_ROOT = '/usr/local/otm/media'
 DATABASES = {
     'default': {
         'ENGINE': 'django.contrib.gis.db.backends.postgis',
-        'NAME': 'otm'  # substitute your database name
-        'USER': 'otm'  # substitute your database username
-        'PASSWORD': 'otm'  # substitute your database password
+        'NAME': 'otm',  # substitute your database name
+        'USER': 'otm',  # substitute your database username
+        'PASSWORD': 'otm',  # substitute your database password
         'HOST': 'localhost',
         'PORT': '5432'
     }
