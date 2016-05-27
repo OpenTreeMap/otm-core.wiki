@@ -221,7 +221,7 @@ mv otm-tiler tiler
 Now we need to install a few dependencies, and then run `npm install` to install the tiler:
 
 ```Shell
-apt-get install libsigc++-2.0-dev libmapnik-dev mapnik-utils mapnik-input-plugin-postgis 
+apt-get install libsigc++-2.0-dev libmapnik-dev mapnik-utils
 cd /usr/local/tiler
 npm install
 ```
