@@ -374,5 +374,6 @@ Congrats!
 Possibly-useful log files:
 ```
 /var/log/otm-unicorn.log
+/var/log/celeryd.log
 /var/log/tiler.log
 /var/log/ecoservice.log
