@@ -311,10 +311,11 @@ initctl reload-configuration
 
 # Step 8: All systems go!
 
-Let's start all four services we just set up!
+Let's start all the services.
 
 ```Shell
 service otm-unicorn restart
+service celeryd restart
 service tiler restart
 service ecoservice restart
 service nginx restart
