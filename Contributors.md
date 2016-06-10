@@ -13,6 +13,7 @@ The following groups and individuals generously contributed code, design work, d
 # Individuals
 
 * Brian Alexandrowicz
+* Domenico Aliotta
 * Ivan Arellano
 * Deborah Boyer
 * Keith Bornhorst
