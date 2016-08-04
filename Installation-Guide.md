@@ -149,25 +149,33 @@ EXTRA_UNMANAGED_APPS = ('django_extensions',)
 
 ## Client side assets
 
-First we fetch Node.js modules used by OTM's JavaScript, and install [grunt](http://gruntjs.com/).
+First we fetch Node.js modules used by OTM's JavaScript.
 
 ```Shell
 cd /usr/local/otm/app
 npm install
-npm install -g grunt-cli@0.1.9
 ```
 
 Now we set up folders for our static CSS and Javascript assets (note that these folders are referenced in `local_settings.py`) and
-bundle them using `grunt`.
+bundle them using `npm run build`.
 
+First make some folders:
 ```Shell
 mkdir -p /usr/local/otm/static
 mkdir -p /usr/local/otm/media
-grunt
 ```
-If you're building a development environment, also run
+
+For a production environment, run:
+```Shell
+python opentreemap/manage.py collectstatic_js_reverse  # Lets us avoid hardcoding URLs in JavaScript
+npm run build
+python opentreemap/manage.py collectstatic --noinput --clean
 ```
-grunt --dev
+
+If you're building a development environment, you can instead run
+```
+npm run build-dev
+python opentreemap/manage.py collectstatic --noinput --clean
 ```
 
 ## Database migrations
