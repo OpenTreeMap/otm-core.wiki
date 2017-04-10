@@ -322,6 +322,7 @@ initctl reload-configuration
 Let's start all the services.
 
 ```Shell
+service redis-server restart
 service otm-unicorn restart
 service celeryd restart
 service tiler restart
