@@ -195,7 +195,7 @@ The [ecoservice repo](https://github.com/OpenTreeMap/otm-ecoservice) is written 
 
 ```Shell
 cd /usr/local
-wget "https://go.googlecode.com/files/go1.2.linux-amd64.tar.gz" -O go.tar.gz
+wget "https://storage.googleapis.com/golang/go1.2.2.linux-amd64.tar.gz" -O go.tar.gz
 tar -C /usr/local -xzf go.tar.gz
 export PATH="$PATH:/usr/local/go/bin"
 
