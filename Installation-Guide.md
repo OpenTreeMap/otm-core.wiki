@@ -31,10 +31,11 @@ apt-get update
 apt-get install python-setuptools python-software-properties git
 ```
 
-We'll add a PPA repository that will let us get Node.js without building it from source, then run `apt-get update` again.
+We'll add a couple of PPA repositories that will let us get the G++ standard library and Node.js without building them from source, then run `apt-get update` again.
 
 ```Shell
-add-apt-repository ppa:chris-lea/node.js
+sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
+curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
 apt-get update
 ```
 
@@ -42,6 +43,11 @@ Next, let's get Node.js and Redis, both required by the [otm-tiler](https://gith
 
 ```Shell
 apt-get install nodejs redis-server
+```
+
+Then let's install `yarn`, which is used to install javascript dependencies for both OTM Tiler and OTM Django application.
+```shell
+npm install -g yarn
 ```
 
 Finally, let's get the GIS modules required by GeoDjango and PostGIS, `pip` (for dependencies of the OTM Django app), `sendmail` (a mailserver, needed by OTM), and dependencies of `pillow` (a python image handling library).
@@ -153,7 +159,7 @@ First we fetch Node.js modules used by OTM's JavaScript.
 
 ```Shell
 cd /usr/local/otm/app
-npm install
+yarn
 ```
 
 Now we set up folders for our static CSS and Javascript assets (note that these folders are referenced in `local_settings.py`) and
@@ -168,13 +174,13 @@ mkdir -p /usr/local/otm/media
 For a production environment, run:
 ```Shell
 python opentreemap/manage.py collectstatic_js_reverse  # Lets us avoid hardcoding URLs in JavaScript
-npm run build
-python opentreemap/manage.py collectstatic --noinput --clean
+yarn run build
+python opentreemap/manage.py collectstatic --noinput --clear
 ```
 
 If you're building a development environment, you can instead run
 ```
-npm run build-dev
+yarn run build-dev
 python opentreemap/manage.py collectstatic --noinput --clean
 ```
 
@@ -226,12 +232,12 @@ git clone https://github.com/OpenTreeMap/otm-tiler.git
 mv otm-tiler tiler
 ```
 
-Now we need to install a few dependencies, and then run `npm install` to install the tiler:
+Now we need to install a few dependencies, and then run `yarn` to install the tiler:
 
 ```Shell
-apt-get install libsigc++-2.0-dev libmapnik-dev mapnik-utils
+apt-get install checkinstall g++ libstdc++-5-dev pkg-config libcairo2-dev libjpeg8-dev libgif-dev libpango1.0-dev
 cd /usr/local/tiler
-npm install
+yarn
 ```
 
 # Step 6: Install and configure the nginx HTTP server
@@ -310,6 +316,10 @@ wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/et
 wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/etc/init/tiler.conf
 wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/etc/init/ecoservice.conf
 ```
+
+Unless you're running using a Vagrant VM, you'll need to modify the line `start on vagrant-mounted` with `start on runlevel [2345]`.
+
+You'll also need to replace the environment variables in `otm-unicorn.conf` with your own [Google Maps API key](https://developers.google.com/maps/documentation/javascript/get-api-key) and [Esri API credentials](https://developers.arcgis.com/documentation/core-concepts/security-and-authentication/accessing-arcgis-online-services/).
 
 It shouldn't be necessary, but you may want `upstart` to reload these scripts if for some reason the changes don't take immediately:
 
