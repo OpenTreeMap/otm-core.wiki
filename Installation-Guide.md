@@ -34,7 +34,7 @@ apt-get install python-setuptools python-software-properties git
 We'll add a couple of PPA repositories that will let us get the G++ standard library and Node.js without building them from source, then run `apt-get update` again.
 
 ```Shell
-sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
+add-apt-repository -y ppa:ubuntu-toolchain-r/test
 curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -
 apt-get update
 ```
