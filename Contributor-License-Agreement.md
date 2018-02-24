@@ -14,7 +14,7 @@ repository.
 
 1. Download a copy of the CLA:
 
-    [Individual Contributor License Agreement](http://opentreemap.github.io/pdfs/2014_05_20-OpenTreeMap-Open-Source-Contributor-Agreement-Individual.pdf) (PDF). If you're working on OpenTreeMap as an individual, this is the form you should use. 
+    [Individual Contributor License Agreement](https://opentreemap.github.io/pdfs/2016_04_28-OpenTreeMap-Open-Source-Contributor-Agreement-Individual.pdf) (PDF). If you're working on OpenTreeMap as an individual, this is the form you should use. 
 
     [Corporate Contributor License Agreement](http://opentreemap.github.io/pdfs/2012_04_04-OpenTreeMap-Open-Source-Contributor-Agreement-Corporate.pdf) (PDF). If you're working on OpenTreeMap as part of your job, you and your employer will need to download and sign this form. More details are in this FAQ.
 
