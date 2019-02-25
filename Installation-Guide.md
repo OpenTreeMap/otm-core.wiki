@@ -312,7 +312,7 @@ be sure to edit the scripts to [set environment variables](http://upstart.ubuntu
 ```Shell
 cd /etc/init
 wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/etc/init/otm-unicorn.conf
-wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/etc/init/celeryd.conf
+wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/etc/init/celery.conf
 wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/etc/init/tiler.conf
 wget https://raw.githubusercontent.com/OpenTreeMap/otm-vagrant/master/configs/etc/init/ecoservice.conf
 ```
@@ -334,7 +334,7 @@ Let's start all the services.
 ```Shell
 service redis-server restart
 service otm-unicorn restart
-service celeryd restart
+service celery restart
 service tiler restart
 service ecoservice restart
 service nginx restart
@@ -393,6 +393,6 @@ Congrats!
 Possibly-useful log files:
 ```
 /var/log/otm-unicorn.log
-/var/log/celeryd.log
+/var/log/celery.log
 /var/log/tiler.log
 /var/log/ecoservice.log
