@@ -1,3 +1,5 @@
+**NOTE: Azavea is working on support for Ubuntu 18.04 and Python 3**
+
 If your intention is to set up OpenTreeMap for development and contribute to the open source project,
 we recommend you use the [otm-vagrant project](https://github.com/OpenTreeMap/otm-vagrant) 
 instead of following these steps. That will get you a development environment much more quickly.
